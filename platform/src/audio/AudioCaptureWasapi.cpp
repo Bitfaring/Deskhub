@@ -35,7 +35,9 @@ struct ComScope {
     }
 };
 
-enum class SampleType { Unsupported, Float32, Pcm16 };
+enum class SampleType { Unsupported,
+    Float32,
+    Pcm16 };
 
 struct CaptureFormat {
     size_t channels;
