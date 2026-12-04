@@ -1,4 +1,4 @@
-[English](THIRD_PARTY_NOTICES.md) · [Tiếng Việt](THIRD_PARTY_NOTICES.vi.md) · **中文** · [日本語](THIRD_PARTY_NOTICES.ja.md)
+[English](THIRD_PARTY_NOTICES.md) · **中文** · [日本語](THIRD_PARTY_NOTICES.ja.md)
 
 # 第三方声明
 

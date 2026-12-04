@@ -1,4 +1,4 @@
-[English](INSTALL.md) · [Tiếng Việt](INSTALL.vi.md) · [中文](INSTALL.zh.md) · **日本語**
+[English](INSTALL.md) · [中文](INSTALL.zh.md) · **日本語**
 
 # Deskhub — インストール
 

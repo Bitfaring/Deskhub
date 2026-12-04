@@ -1,4 +1,4 @@
-[English](SPECIFICATION.md) · [Tiếng Việt](SPECIFICATION.vi.md) · **中文** · [日本語](SPECIFICATION.ja.md)
+[English](SPECIFICATION.md) · **中文** · [日本語](SPECIFICATION.ja.md)
 
 # Deskhub —— 功能规格
 

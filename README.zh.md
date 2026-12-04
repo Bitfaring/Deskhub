@@ -1,4 +1,4 @@
-[English](README.md) · [Tiếng Việt](README.vi.md) · **中文** · [日本語](README.ja.md)
+[English](README.md) · **中文** · [日本語](README.ja.md)
 
 <div align="center">
 
@@ -179,18 +179,18 @@ passcode，没有 discovery，也没有任何放陌生人进来的开关。请�
 
 ## 📚 文档
 
-每份文档均以英文发布，译本置于其旁：越南语 `*.vi.md`、中文 `*.zh.md`、日语 `*.ja.md`。
+每份文档均以英文发布，译本置于其旁：中文 `*.zh.md`、日语 `*.ja.md`。
 以英文版为准。
 
 | 文档 | 内容 |
 | --- | --- |
-| [Install](docs/INSTALL.zh.md) ([en](docs/INSTALL.md) · [vi](docs/INSTALL.vi.md) · [ja](docs/INSTALL.ja.md)) | 在五个平台上分别安装 Deskhub |
-| [Build](docs/BUILD.zh.md) ([en](docs/BUILD.md) · [vi](docs/BUILD.vi.md) · [ja](docs/BUILD.ja.md)) | 从 source 编译、测试、打包、发布 |
-| [Specification](docs/SPECIFICATION.zh.md) ([en](docs/SPECIFICATION.md) · [vi](docs/SPECIFICATION.vi.md) · [ja](docs/SPECIFICATION.ja.md)) | Deskhub 做什么，不涉及实现细节 |
-| [Architecture](docs/ARCHITECTURE.zh.md) ([en](docs/ARCHITECTURE.md) · [vi](docs/ARCHITECTURE.vi.md) · [ja](docs/ARCHITECTURE.ja.md)) | 分层、thread、wire protocol 与设计决策 |
-| [`SECURITY.zh.md`](SECURITY.zh.md) ([en](SECURITY.md) · [vi](SECURITY.vi.md) · [ja](SECURITY.ja.md)) | Threat model 与漏洞报告方式 |
-| [隐私政策](https://bitfaring.com/products/deskhub/privacy/zh/) ([en](https://bitfaring.com/products/deskhub/privacy/) · [vi](https://bitfaring.com/products/deskhub/privacy/vi/) · [ja](https://bitfaring.com/products/deskhub/privacy/ja/)) | 隐私政策 |
-| [`THIRD_PARTY_NOTICES.zh.md`](THIRD_PARTY_NOTICES.zh.md) ([en](THIRD_PARTY_NOTICES.md) · [vi](THIRD_PARTY_NOTICES.vi.md) · [ja](THIRD_PARTY_NOTICES.ja.md)) | 第三方组件与 license |
+| [Install](docs/INSTALL.zh.md) ([en](docs/INSTALL.md) · [ja](docs/INSTALL.ja.md)) | 在五个平台上分别安装 Deskhub |
+| [Build](docs/BUILD.zh.md) ([en](docs/BUILD.md) · [ja](docs/BUILD.ja.md)) | 从 source 编译、测试、打包、发布 |
+| [Specification](docs/SPECIFICATION.zh.md) ([en](docs/SPECIFICATION.md) · [ja](docs/SPECIFICATION.ja.md)) | Deskhub 做什么，不涉及实现细节 |
+| [Architecture](docs/ARCHITECTURE.zh.md) ([en](docs/ARCHITECTURE.md) · [ja](docs/ARCHITECTURE.ja.md)) | 分层、thread、wire protocol 与设计决策 |
+| [`SECURITY.zh.md`](SECURITY.zh.md) ([en](SECURITY.md) · [ja](SECURITY.ja.md)) | Threat model 与漏洞报告方式 |
+| [隐私政策](https://bitfaring.com/products/deskhub/privacy/zh/) ([en](https://bitfaring.com/products/deskhub/privacy/) · [ja](https://bitfaring.com/products/deskhub/privacy/ja/)) | 隐私政策 |
+| [`THIRD_PARTY_NOTICES.zh.md`](THIRD_PARTY_NOTICES.zh.md) ([en](THIRD_PARTY_NOTICES.md) · [ja](THIRD_PARTY_NOTICES.ja.md)) | 第三方组件与 license |
 
 问题反馈：[issues](https://github.com/Bitfaring/Deskhub/issues) —— 请附上设备型号。
 
