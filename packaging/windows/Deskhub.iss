@@ -6,7 +6,7 @@
 AppId={{A54D0B95-4B42-4A02-A9C6-EC43BA13034E}
 AppName=DeskHub
 AppVersion={#AppVersion}
-AppPublisher=ManhPham
+AppPublisher=Bitfaring
 DefaultDirName={autopf}\DeskHub
 DefaultGroupName=DeskHub
 DisableProgramGroupPage=yes
