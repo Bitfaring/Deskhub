@@ -1,4 +1,4 @@
-[English](ARCHITECTURE.md) · [Tiếng Việt](ARCHITECTURE.vi.md) · **中文** · [日本語](ARCHITECTURE.ja.md)
+[English](ARCHITECTURE.md) · **中文** · [日本語](ARCHITECTURE.ja.md)
 
 # Deskhub —— Architecture
 

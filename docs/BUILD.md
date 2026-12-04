@@ -1,4 +1,4 @@
-**English** · [Tiếng Việt](BUILD.vi.md) · [中文](BUILD.zh.md) · [日本語](BUILD.ja.md)
+**English** · [中文](BUILD.zh.md) · [日本語](BUILD.ja.md)
 
 # Deskhub — Building and developing
 
@@ -304,8 +304,8 @@ House rules, in short — the full version is in `CLAUDE.md`:
 - **No comments anywhere.** Descriptive names, small functions, early returns and named
   constants instead. Knowledge that must survive goes into the error message of the path
   that fails without it, or into `ARCHITECTURE.md`.
-- All identifiers and log messages in English; every prose document ships in four
-  languages — English, Vietnamese, Chinese, Japanese — English authoritative.
+- All identifiers and log messages in English; every prose document ships in three
+  languages — English, Chinese, Japanese — English authoritative.
 
 ## 7. Packaging
 
@@ -352,7 +352,7 @@ changes.
 
 1. Bump [`VERSION`](../VERSION) — `scripts/check-version.sh` fails the deploy if the tag
    and the file disagree.
-2. Update the documents the change touches, in all four languages, in the same commit.
+2. Update the documents the change touches, in all three languages, in the same commit.
 3. Write the release notes (below) and commit them.
 4. Tag `vX.Y.Z` and push it. `.github/workflows/deploy.yml` builds every platform, creates
    the GitHub Release, ships iOS to TestFlight, macOS through notarization, and Android to

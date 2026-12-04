@@ -1,4 +1,4 @@
-[English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · **日本語**
+[English](README.md) · [中文](README.zh.md) · **日本語**
 
 <div align="center">
 
@@ -183,18 +183,18 @@ threat model は [`SECURITY.ja.md`](SECURITY.ja.md) を参照。
 
 ## 📚 ドキュメント
 
-すべてのドキュメントは英語で公開し、その隣に訳を置いている。ベトナム語 `*.vi.md`、
+すべてのドキュメントは英語で公開し、その隣に訳を置いている。
 中国語 `*.zh.md`、日本語 `*.ja.md`。正文は英語版である。
 
 | ドキュメント | 内容 |
 | --- | --- |
-| [Install](docs/INSTALL.ja.md) ([en](docs/INSTALL.md) · [vi](docs/INSTALL.vi.md) · [zh](docs/INSTALL.zh.md)) | 5 つのプラットフォームそれぞれへの Deskhub の導入 |
-| [Build](docs/BUILD.ja.md) ([en](docs/BUILD.md) · [vi](docs/BUILD.vi.md) · [zh](docs/BUILD.zh.md)) | source からのコンパイル、test、パッケージング、release |
-| [Specification](docs/SPECIFICATION.ja.md) ([en](docs/SPECIFICATION.md) · [vi](docs/SPECIFICATION.vi.md) · [zh](docs/SPECIFICATION.zh.md)) | Deskhub が何をするか。実装の詳細は扱わない |
-| [Architecture](docs/ARCHITECTURE.ja.md) ([en](docs/ARCHITECTURE.md) · [vi](docs/ARCHITECTURE.vi.md) · [zh](docs/ARCHITECTURE.zh.md)) | layer、thread、wire protocol、設計判断 |
-| [`SECURITY.ja.md`](SECURITY.ja.md) ([en](SECURITY.md) · [vi](SECURITY.vi.md) · [zh](SECURITY.zh.md)) | Threat model と脆弱性の報告方法 |
-| [プライバシーポリシー](https://bitfaring.com/products/deskhub/privacy/ja/) ([en](https://bitfaring.com/products/deskhub/privacy/) · [vi](https://bitfaring.com/products/deskhub/privacy/vi/) · [zh](https://bitfaring.com/products/deskhub/privacy/zh/)) | プライバシーポリシー |
-| [`THIRD_PARTY_NOTICES.ja.md`](THIRD_PARTY_NOTICES.ja.md) ([en](THIRD_PARTY_NOTICES.md) · [vi](THIRD_PARTY_NOTICES.vi.md) · [zh](THIRD_PARTY_NOTICES.zh.md)) | サードパーティ製コンポーネントと license |
+| [Install](docs/INSTALL.ja.md) ([en](docs/INSTALL.md) · [zh](docs/INSTALL.zh.md)) | 5 つのプラットフォームそれぞれへの Deskhub の導入 |
+| [Build](docs/BUILD.ja.md) ([en](docs/BUILD.md) · [zh](docs/BUILD.zh.md)) | source からのコンパイル、test、パッケージング、release |
+| [Specification](docs/SPECIFICATION.ja.md) ([en](docs/SPECIFICATION.md) · [zh](docs/SPECIFICATION.zh.md)) | Deskhub が何をするか。実装の詳細は扱わない |
+| [Architecture](docs/ARCHITECTURE.ja.md) ([en](docs/ARCHITECTURE.md) · [zh](docs/ARCHITECTURE.zh.md)) | layer、thread、wire protocol、設計判断 |
+| [`SECURITY.ja.md`](SECURITY.ja.md) ([en](SECURITY.md) · [zh](SECURITY.zh.md)) | Threat model と脆弱性の報告方法 |
+| [プライバシーポリシー](https://bitfaring.com/products/deskhub/privacy/ja/) ([en](https://bitfaring.com/products/deskhub/privacy/) · [zh](https://bitfaring.com/products/deskhub/privacy/zh/)) | プライバシーポリシー |
+| [`THIRD_PARTY_NOTICES.ja.md`](THIRD_PARTY_NOTICES.ja.md) ([en](THIRD_PARTY_NOTICES.md) · [zh](THIRD_PARTY_NOTICES.zh.md)) | サードパーティ製コンポーネントと license |
 
 バグ報告と意見: [issues](https://github.com/Bitfaring/Deskhub/issues) —— 端末の機種名
 を添えてほしい。

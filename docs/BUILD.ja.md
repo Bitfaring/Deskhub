@@ -1,4 +1,4 @@
-[English](BUILD.md) · [Tiếng Việt](BUILD.vi.md) · [中文](BUILD.zh.md) · **日本語**
+[English](BUILD.md) · [中文](BUILD.zh.md) · **日本語**
 
 # Deskhub — ビルドと開発
 
@@ -313,8 +313,8 @@ private な Kotlin コード、import、引数で失敗する。ある振る舞�
 - **どこにもコメントを書かない。** 代わりに説明的な名前、小さな関数、early return、
   名前付き定数を用いる。残す必要のある知識は、それがない場合に失敗する path のエラー
   メッセージ、または `ARCHITECTURE.md` に記載する。
-- identifier と log メッセージはすべて英語で記述する。散文のドキュメントは 4 言語 ——
-  英語、ベトナム語、中国語、日本語 —— で公開し、英語版を正文とする。
+- identifier と log メッセージはすべて英語で記述する。散文のドキュメントは 3 言語 ——
+  英語、中国語、日本語 —— で公開し、英語版を正文とする。
 
 ## 7. パッケージング
 
@@ -362,7 +362,7 @@ release runtime classpath を読む（`JAVA_HOME` を設定し、Gradle が arti
 
 1. [`VERSION`](../VERSION) を更新する。tag とファイルが一致しない場合、
    `scripts/check-version.sh` が deploy を失敗させる。
-2. 今回の変更が影響するドキュメントを、4 言語すべてで、同一の commit で更新する。
+2. 今回の変更が影響するドキュメントを、3 言語すべてで、同一の commit で更新する。
 3. release notes（後述）を書いて commit する。
 4. `vX.Y.Z` の tag を作成して push する。`.github/workflows/deploy.yml` が全
    プラットフォームを build し、GitHub Release を作成し、iOS を TestFlight へ、macOS

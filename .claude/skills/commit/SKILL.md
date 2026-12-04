@@ -46,8 +46,8 @@ which also belongs in the release notes.
 
 ## Before committing
 
-- **Documentation ships in pairs.** Touching any `NAME.md` means updating `NAME.vi.md` in
-  the same commit, and the other way round. English is authoritative.
+- **Keep translations in sync.** Update the English, Chinese and Japanese versions of
+  published documents in the same commit. English is authoritative.
 - **`VERSION` must match the tag** that will be pushed — `scripts/check-version.sh`
   fails the deploy otherwise — and the tag needs its `packaging/release-notes/` file, or
   `scripts/check-release-notes.sh` fails it.
@@ -61,7 +61,7 @@ which also belongs in the release notes.
 
 | Instead of | Write |
 | --- | --- |
-| `Add Vietnamese documentation for installation and building instructions` | `docs: add Vietnamese install and build guides` |
+| `Add Japanese documentation for installation and building instructions` | `docs: add Japanese install and build guides` |
 | `Enhance security and authentication features` | `security: reject a second passcode guess on the same connection` |
 | `Implement terminal sharing functionality` | `feat(terminal): share a shell from desktop hosts` |
 | `Update CMake configurations and enhance QUIC build options` | `build: pin the quiche static runtime on MSVC` |
