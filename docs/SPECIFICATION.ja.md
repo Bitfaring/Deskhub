@@ -1,4 +1,4 @@
-[English](SPECIFICATION.md) · [Tiếng Việt](SPECIFICATION.vi.md) · [中文](SPECIFICATION.zh.md) · **日本語**
+[English](SPECIFICATION.md) · [中文](SPECIFICATION.zh.md) · **日本語**
 
 # Deskhub — 機能仕様
 

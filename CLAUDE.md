@@ -153,44 +153,43 @@ A green local `make test` + `make lint` does not cover those.
   members (`cur_`, `min_`).
 - Formatting is enforced by pinned tools — never hand-format; run `make format`.
 - All identifiers, log messages, and code comments are in **English**. Documentation is
-  published in four languages — see below.
+  published in three languages — see below.
 - New logic in `core/` needs a test in the matching `core/tests/` subdirectory.
 
 ## Documentation
 
-Every prose document is published in four languages: `NAME.md` plus `NAME.vi.md`,
+Every prose document is published in three languages: `NAME.md` plus
 `NAME.zh.md` and `NAME.ja.md` beside it. **English is the authoritative version** — write
-the change there first, then mirror it into all three translations, in the same commit. A
+the change there first, then mirror it into both translations, in the same commit. A
 translation that lags behind its English original is a bug.
 
 | English | Translations | Covers |
 | --- | --- | --- |
-| `README.md` | `README.{vi,zh,ja}.md` | What it is, why, platforms, what's inside — short, and links out |
-| `docs/INSTALL.md` | `docs/INSTALL.{vi,zh,ja}.md` | Getting a prebuilt Deskhub onto each platform |
-| `docs/BUILD.md` | `docs/BUILD.{vi,zh,ja}.md` | Building from source, tests, packaging, releasing |
-| `docs/SPECIFICATION.md` | `docs/SPECIFICATION.{vi,zh,ja}.md` | Feature spec — behaviour only, no implementation detail |
-| `docs/ARCHITECTURE.md` | `docs/ARCHITECTURE.{vi,zh,ja}.md` | How it is built — layers, threads, wire protocol, design decisions |
-| `SECURITY.md` | `SECURITY.{vi,zh,ja}.md` | Threat model, hardening, vulnerability reports |
-| `THIRD_PARTY_NOTICES.md` | `THIRD_PARTY_NOTICES.{vi,zh,ja}.md` | Third-party components and licences |
+| `README.md` | `README.{zh,ja}.md` | What it is, why, platforms, what's inside — short, and links out |
+| `docs/INSTALL.md` | `docs/INSTALL.{zh,ja}.md` | Getting a prebuilt Deskhub onto each platform |
+| `docs/BUILD.md` | `docs/BUILD.{zh,ja}.md` | Building from source, tests, packaging, releasing |
+| `docs/SPECIFICATION.md` | `docs/SPECIFICATION.{zh,ja}.md` | Feature spec — behaviour only, no implementation detail |
+| `docs/ARCHITECTURE.md` | `docs/ARCHITECTURE.{zh,ja}.md` | How it is built — layers, threads, wire protocol, design decisions |
+| `SECURITY.md` | `SECURITY.{zh,ja}.md` | Threat model, hardening, vulnerability reports |
+| `THIRD_PARTY_NOTICES.md` | `THIRD_PARTY_NOTICES.{zh,ja}.md` | Third-party components and licences |
 
 Rules for these files:
 
-- Every one starts with a language switcher line naming all four in the same order —
-  English · Tiếng Việt · 中文 · 日本語 — with the file's own language in bold and the
-  other three as links. Each translation states that English governs.
+- Every one starts with a language switcher line naming all three in the same order —
+  English · 中文 · 日本語 — with the file's own language in bold and the
+  other two as links. Each translation states that English governs.
 - Links inside a translation point at the counterpart in the same language wherever one
   exists.
 - Cross-language link integrity is not enforced by CI — check relative links resolve
   before you finish.
 - The privacy policy is a published legal document maintained in the Bitfaring admin
   (admin.bitfaring.com → Products → Deskhub → Privacy, one version per language) and
-  published at https://bitfaring.com/products/deskhub/privacy/ (`/vi/`, `/zh/`, `/ja/`).
+  published at https://bitfaring.com/products/deskhub/privacy/ (`/zh/`, `/ja/`).
   There is no copy in this repo. Any behaviour change that touches what is
   stored or transmitted needs the policy updated there — a new version number, a new
-  effective date and a changelog row, in all four languages — then "Publish website".
-- `CLAUDE.md`, the store listings under `client/android/fastlane/metadata/android/vi/`
-  and `client/ios/fastlane/metadata/vi/`, and the working plan `docs/UNATTENDED_PLAN.md`
-  (Vietnamese only, deleted once the work it describes ships) are outside this scheme.
+  effective date and a changelog row, in every published language — then "Publish website".
+- `CLAUDE.md`, the mobile store listings, and the working plan `docs/UNATTENDED_PLAN.md`
+  (deleted once the work it describes ships) are outside this scheme.
 
 When you change behaviour, check whether these documents still describe it. Passcode
 handling, what is persisted on disk, and per-platform capability tables go stale fastest.

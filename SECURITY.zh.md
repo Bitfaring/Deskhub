@@ -1,4 +1,4 @@
-[English](SECURITY.md) · [Tiếng Việt](SECURITY.vi.md) · **中文** · [日本語](SECURITY.ja.md)
+[English](SECURITY.md) · **中文** · [日本語](SECURITY.ja.md)
 
 # Deskhub 安全策略
 

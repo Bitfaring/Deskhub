@@ -5,7 +5,6 @@ cd "$(dirname "$0")/.."
 IOS_BUNDLE=com.ios.deskhub
 IOS_APP=out/build/ios/Debug-iphonesimulator/app.app
 IOS_SHOTS=client/ios/fastlane/screenshots/en-US
-IOS_SHOTS_VI=client/ios/fastlane/screenshots/vi
 IPHONE_SIM="iPhone 17 Pro Max"
 IPHONE_SIZE=1320x2868
 IPHONE_PREFIX=APP_IPHONE_69
@@ -17,7 +16,6 @@ ANDROID_PKG=com.manhpham.deskhub
 ANDROID_ACTIVITY=com.manhpham.deskhub/com.deskhub.app.MainActivity
 ANDROID_APK=client/android/app/build/outputs/apk/debug/app-debug.apk
 PLAY_IMAGES=client/android/fastlane/metadata/android/en-US/images
-PLAY_IMAGES_VI=client/android/fastlane/metadata/android/vi/images
 PHONE_AVD=Deskhub_Phone
 PHONE_DEVICE=medium_phone
 PHONE_IMAGE="system-images;android-34;default;arm64-v8a"
@@ -313,17 +311,11 @@ drop_retired_ios_shots() {
     done
 }
 
-mirror_ios_shots() {
-    rm -f "$IOS_SHOTS_VI"/APP_*.png
-    cp "$IOS_SHOTS"/APP_*.png "$IOS_SHOTS_VI/"
-}
-
 run_ios() {
     make build-ios
     drop_retired_ios_shots
     shoot_simulator "$IPHONE_SIM" "$IPHONE_PREFIX" "$IPHONE_SIZE"
     shoot_simulator "$IPAD_SIM" "$IPAD_PREFIX" "$IPAD_SIZE"
-    mirror_ios_shots
 }
 
 use_android_studio_jdk() {
@@ -346,16 +338,6 @@ run_android() {
     shoot_emulator "$TABLET_AVD" "$PLAY_IMAGES/sevenInchScreenshots" "$TABLET_SIZE"
     rm -f "$PLAY_IMAGES"/tenInchScreenshots/0*.png
     cp "$PLAY_IMAGES"/sevenInchScreenshots/0*.png "$PLAY_IMAGES/tenInchScreenshots/"
-    mirror_play_shots
-}
-
-mirror_play_shots() {
-    local kind
-    for kind in phoneScreenshots sevenInchScreenshots tenInchScreenshots; do
-        mkdir -p "$PLAY_IMAGES_VI/$kind"
-        rm -f "$PLAY_IMAGES_VI/$kind"/0*.png
-        cp "$PLAY_IMAGES/$kind"/0*.png "$PLAY_IMAGES_VI/$kind/"
-    done
 }
 
 run_macos() {

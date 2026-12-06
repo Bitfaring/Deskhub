@@ -1,4 +1,4 @@
-[English](BUILD.md) · [Tiếng Việt](BUILD.vi.md) · **中文** · [日本語](BUILD.ja.md)
+[English](BUILD.md) · **中文** · [日本語](BUILD.ja.md)
 
 # Deskhub —— 构建与开发
 
@@ -279,7 +279,7 @@ clang 构建会对未使用的 member function、template 与 exception 参数�
 - 函数与类型采用 `PascalCase`，局部变量采用 `camelCase`，private 成员以下划线结尾。
 - **任何位置都不写注释。** 改用具描述性的命名、小函数、early return 与具名常量。必须
   保留的信息应写入「缺少它即会失败」的那条 path 的错误信息，或写入 `ARCHITECTURE.md`。
-- 所有 identifier 与 log 信息使用英文。所有散文类文档以四种语言发布 —— 英语、越南语、
+- 所有 identifier 与 log 信息使用英文。所有散文类文档以三种语言发布 —— 英语、
   中文、日语 —— 以英文版为准。
 
 ## 7. 打包
@@ -322,7 +322,7 @@ licenses/android-libraries.txt` 读取 `client/android` 的 release runtime clas
 
 1. 提升 [`VERSION`](../VERSION)。当 tag 与该文件不一致时，`scripts/check-version.sh` 会
    使 deploy 失败。
-2. 在同一个 commit 中，更新本次改动涉及的文档，包含全部四种语言版本。
+2. 在同一个 commit 中，更新本次改动涉及的文档，包含全部三种语言版本。
 3. 编写 release notes（见下文）并提交。
 4. 打 `vX.Y.Z` tag 并 push。`.github/workflows/deploy.yml` 会构建所有平台、创建 GitHub
    Release、将 iOS 发送至 TestFlight、将 macOS 送经 notarization，并将 Android 推送至

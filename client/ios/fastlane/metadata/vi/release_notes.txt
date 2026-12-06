@@ -1,7 +1,0 @@
-Bản đầu tiên của Deskhub trên App Store.
-
-• Stream màn hình máy tính Windows, macOS hoặc Linux sang iPhone hoặc iPad với độ trễ thấp, nghe được âm thanh khớp với hình
-• Điều khiển bằng trackpad ảo và bàn phím đầy đủ, mở shell trên máy tính, gửi và nhận file
-• Kết nối trong vài giây: quét mã QR máy tính hiển thị, hoặc nhập địa chỉ rồi nhờ chủ máy bấm Approve
-• Mọi thứ được mã hoá đầu-cuối giữa các thiết bị của chính bạn — không tài khoản, không máy chủ
-• Máy tính cần Deskhub 9 trở lên, miễn phí từ trang dự án
