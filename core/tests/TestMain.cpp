@@ -39,6 +39,7 @@ int main() {
 
     std::printf("--- session: clipboard sync (chunking, dedupe, echo suppression) ---\n");
     RunClipboardSyncTests();
+    RunClipboardInboxTests();
 
     std::printf("--- session: host feedback policy (bitrate, FEC, quality, NACK) ---\n");
     RunViewerFeedbackTests();

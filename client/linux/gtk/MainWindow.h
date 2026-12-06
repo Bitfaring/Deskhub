@@ -326,6 +326,7 @@ private:
     guint clipTimerId_ = 0;
 
     static gboolean OnClipboardTimer(gpointer user);
+    void ApplyClipboardSync();
     std::vector<std::string> bindChoices_;
 
     deskhub::ui::UiSettings settings_;

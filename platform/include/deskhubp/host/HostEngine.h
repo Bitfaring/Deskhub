@@ -128,6 +128,10 @@ public:
 
     void OfferLocalClipboard(std::string text);
     std::optional<std::string> TakeRemoteClipboard();
+    void SetClipboardSync(bool on);
+    bool clipboardSync() const {
+        return clipboardSync_.load(std::memory_order_acquire);
+    }
 
     deskhub::media::PacketHandler MakePacketSink(HostSource& st) {
         return [this, p = &st](const uint8_t* data, size_t size, uint64_t tsUs, bool keyframe) {
@@ -184,6 +188,7 @@ private:
     std::vector<uint8_t> pendingSourceStops_;
     std::vector<std::pair<uint8_t, uint64_t>> pendingViewerKicks_;
 
+    std::atomic<bool> clipboardSync_{false};
     std::mutex clipMutex_;
     std::optional<std::string> pendingLocalClip_;
     std::deque<std::string> remoteClips_;

@@ -656,6 +656,7 @@ private:
     void ApplySharingBanner();
     void OnHostTimer(wxTimerEvent& event);
     void OnClipboardTimer(wxTimerEvent& event);
+    void ApplyClipboardSync();
     void RefreshDisplayChoices();
     void OnDisplayChanged(wxDisplayChangedEvent& event);
     void UpdateHostRows(const std::vector<ShareSourceStatus>& rows);
@@ -2570,8 +2571,20 @@ void MainFrame::SaveSettings() {
         settingChecks_[ui::SettingField::Autostart]->SetValue(settings_.autostart);
     }
     deskhubp::SaveUiSettings(settings_);
+    ApplyClipboardSync();
     SyncUnattended();
     if (!Sharing()) ShowIdleHostState();
+}
+
+void MainFrame::ApplyClipboardSync() {
+    if (!hosting_) return;
+    share_.sharingHost().SetClipboardSync(settings_.clipboardSync);
+    if (settings_.clipboardSync) {
+        if (!clipTimer_.IsRunning()) clipTimer_.Start(1000);
+        return;
+    }
+    clipTimer_.Stop();
+    pendingClipboard_.reset();
 }
 
 void MainFrame::SaveDeviceName() {

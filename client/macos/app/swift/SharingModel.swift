@@ -126,6 +126,7 @@ final class SharingModel {
         dh_set_auto_share(autoShare)
         dh_set_start_hidden(startHidden)
         dh_set_clipboard_sync(clipboardSync)
+        dh_share_set_clipboard_sync(clipboardSync)
         dh_set_share_audio(shareAudio)
         dh_set_play_audio(playAudio)
         dh_set_keep_awake(keepAwake)

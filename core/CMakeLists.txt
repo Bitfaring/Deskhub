@@ -30,6 +30,7 @@ add_library(core STATIC
     src/session/host/ViewerFeedback.cpp
     src/session/host/SourcePipeline.cpp
     src/session/ClipboardSync.cpp
+    src/session/ClipboardInbox.cpp
     src/session/TerminalSession.cpp
     src/session/client/TerminalClient.cpp
     src/session/FileTransfer.cpp
@@ -137,6 +138,7 @@ if(DESKHUB_CORE_TESTS)
         tests/session/ScreenSessionTests.cpp
         tests/session/ScreenClientTests.cpp
         tests/session/ClipboardSyncTests.cpp
+        tests/session/ClipboardInboxTests.cpp
         tests/session/ViewerFeedbackTests.cpp
         tests/session/SourcePipelineTests.cpp
         tests/session/ViewerTableTests.cpp

@@ -3,6 +3,7 @@
 #include <gdk/gdkkeysyms.h>
 
 #include <algorithm>
+#include <string_view>
 #include <utility>
 
 #include "deskhubp/diag/Log.h"
@@ -17,6 +18,15 @@
 #include "deskhub/ui/Strings.h"
 
 namespace {
+
+constexpr std::string_view kWaylandDisplayType = "GdkWaylandDisplay";
+
+deskhub::ClipboardAccess ClipboardAccessOf(GtkWidget* window) {
+    GdkDisplay* display = gtk_widget_get_display(window);
+    if (display && G_OBJECT_TYPE_NAME(display) == kWaylandDisplayType)
+        return deskhub::ClipboardAccess::WhileFocused;
+    return deskhub::ClipboardAccess::Anytime;
+}
 
 uint16_t GdkKeycodeToEvdev(uint32_t hardwareKeycode) {
     return hardwareKeycode >= 8 ? uint16_t(hardwareKeycode - 8) : 0;
@@ -182,6 +192,7 @@ bool ViewerWindow::Build(const NetAddr& server, uint8_t sourceId, const std::str
     gtk_widget_add_tick_callback(glArea_, OnTick, this, nullptr);
 
     clipboardSync_ = deskhubp::LoadUiSettings().clipboardSync;
+    clipInbox_ = deskhub::ClipboardInbox(ClipboardAccessOf(window_));
     if (clipboardSync_) clipTimerId_ = g_timeout_add(1000, OnClipboardTimer, this);
     linkTimerId_ = g_timeout_add(1000, OnLinkTimer, this);
 
@@ -193,17 +204,25 @@ bool ViewerWindow::Build(const NetAddr& server, uint8_t sourceId, const std::str
 gboolean ViewerWindow::OnClipboardTimer(gpointer user) {
     auto* self = static_cast<ViewerWindow*>(user);
     if (self->ended_) return G_SOURCE_CONTINUE;
+    if (!self->WriteRemoteClipboard()) self->OfferLocalClipboard();
+    return G_SOURCE_CONTINUE;
+}
 
-    GtkClipboard* board = gtk_clipboard_get(GDK_SELECTION_CLIPBOARD);
-    if (const auto remote = self->loop_.TakeRemoteClipboard()) {
-        gtk_clipboard_set_text(board, remote->c_str(), int(remote->size()));
-        return G_SOURCE_CONTINUE;
-    }
-    if (gchar* text = gtk_clipboard_wait_for_text(board)) {
-        self->loop_.OfferLocalClipboard(text);
+bool ViewerWindow::WriteRemoteClipboard() {
+    while (auto remote = loop_.TakeRemoteClipboard()) clipInbox_.Receive(std::move(*remote));
+    const auto text = clipInbox_.TakeWritable(keyboardFocus_);
+    if (!text) return false;
+    gtk_clipboard_set_text(gtk_clipboard_get(GDK_SELECTION_CLIPBOARD), text->c_str(),
+        int(text->size()));
+    return true;
+}
+
+void ViewerWindow::OfferLocalClipboard() {
+    if (!clipInbox_.CanReadLocal(keyboardFocus_)) return;
+    if (gchar* text = gtk_clipboard_wait_for_text(gtk_clipboard_get(GDK_SELECTION_CLIPBOARD))) {
+        loop_.OfferLocalClipboard(text);
         g_free(text);
     }
-    return G_SOURCE_CONTINUE;
 }
 
 void ViewerWindow::VideoRect(int& x, int& y, int& w, int& h) const {
@@ -451,6 +470,7 @@ gboolean ViewerWindow::OnFocusIn(GtkWidget*, GdkEventFocus*, gpointer user) {
     auto* self = static_cast<ViewerWindow*>(user);
     self->keyboardFocus_ = true;
     self->SyncSeatGrab();
+    if (self->clipboardSync_ && !self->ended_) self->WriteRemoteClipboard();
     return FALSE;
 }
 

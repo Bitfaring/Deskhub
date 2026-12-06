@@ -66,6 +66,10 @@ public:
         return engine_.TakeRemoteClipboard();
     }
 
+    void SetClipboardSync(bool on) {
+        engine_.SetClipboardSync(on);
+    }
+
     deskhubp::SessionTransport& Socket() {
         return engine_.socket();
     }

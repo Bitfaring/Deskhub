@@ -8,6 +8,7 @@
 #include "decode/AvDecoder.h"
 #include "deskhub/input/LocalCursor.h"
 #include "deskhub/media/AudioMute.h"
+#include "deskhub/session/ClipboardInbox.h"
 #include "deskhubp/net/UdpSocket.h"
 #include "deskhubp/client/ScreenViewer.h"
 #include "gtk/WaylandShortcutsInhibitor.h"
@@ -73,6 +74,9 @@ private:
     bool clipboardSync_ = false;
 
     static gboolean OnClipboardTimer(gpointer user);
+    bool WriteRemoteClipboard();
+    void OfferLocalClipboard();
+    deskhub::ClipboardInbox clipInbox_{deskhub::ClipboardAccess::Anytime};
     static gboolean OnLinkTimer(gpointer user);
 
     std::shared_ptr<ViewerWindow*> alive_;
