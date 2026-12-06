@@ -366,7 +366,11 @@ release runtime classpath を読む（`JAVA_HOME` を設定し、Gradle が arti
 3. release notes（後述）を書いて commit する。
 4. `vX.Y.Z` の tag を作成して push する。`.github/workflows/deploy.yml` が全
    プラットフォームを build し、GitHub Release を作成し、iOS を TestFlight へ、macOS
-   を notarization へ、Android を Play の internal track へ送る。
+   を notarization へ送り、Android を Play の production track に審査提出する。その
+   「What's new」のテキストは
+   `client/android/fastlane/metadata/android/en-US/changelogs/default.txt` から取られる
+   ため、リリースのたびにこのファイルを更新する。workflow を手動で実行する場合は、Android
+   の送り先を `alpha` または `internal` track に変えられる。
 
 **Release notes は手書きする。** tag ごとに 1 ファイル、`packaging/release-notes/vX.Y.Z.md`
 で、ファイル名は tag と完全に一致させる。このファイルがそのまま GitHub Release の本文となり、

@@ -325,8 +325,10 @@ licenses/android-libraries.txt` 读取 `client/android` 的 release runtime clas
 2. 在同一个 commit 中，更新本次改动涉及的文档，包含全部三种语言版本。
 3. 编写 release notes（见下文）并提交。
 4. 打 `vX.Y.Z` tag 并 push。`.github/workflows/deploy.yml` 会构建所有平台、创建 GitHub
-   Release、将 iOS 发送至 TestFlight、将 macOS 送经 notarization，并将 Android 推送至
-   Play 的 internal track。
+   Release、将 iOS 发送至 TestFlight、将 macOS 送经 notarization，并将 Android 提交至
+   Play 的 production track 等待审核，其“What's new”文本取自
+   `client/android/fastlane/metadata/android/en-US/changelogs/default.txt`——每次发布都要
+   更新该文件。手动运行该 workflow 时，可改为将 Android 发送至 `alpha` 或 `internal` track。
 
 **Release notes 为手写**，每个 tag 一个文件：`packaging/release-notes/vX.Y.Z.md`，文件名须与
 tag 完全一致。该文件即 GitHub Release 的正文，其后附一段固定的 footer，指向安装指南与安全
