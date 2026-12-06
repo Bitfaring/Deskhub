@@ -4,7 +4,8 @@
 
 namespace deskhub {
 
-enum class ClipboardAccess { Anytime, WhileFocused };
+enum class ClipboardAccess { Anytime,
+    WhileFocused };
 
 class ClipboardInbox {
 public:
