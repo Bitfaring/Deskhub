@@ -368,6 +368,11 @@ int dh_share_clip_take(char* out, int capacity) {
     return int(std::strlen(out));
 }
 
+void dh_share_set_clipboard_sync(bool on) {
+    std::lock_guard<std::mutex> lk(g_agentMutex);
+    if (g_agent) g_agent->SetClipboardSync(on);
+}
+
 int dh_share_bind_warning(char* out, int capacity) {
     if (!out || capacity <= 0) return 0;
     out[0] = '\0';

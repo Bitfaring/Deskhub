@@ -129,6 +129,7 @@ int dh_share_bind_warning(char* out, int capacity);
 
 void dh_share_clip_offer(const char* text);
 int dh_share_clip_take(char* out, int capacity);
+void dh_share_set_clipboard_sync(bool on);
 
 #ifdef __cplusplus
 }

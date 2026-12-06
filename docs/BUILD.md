@@ -355,8 +355,11 @@ changes.
 2. Update the documents the change touches, in all three languages, in the same commit.
 3. Write the release notes (below) and commit them.
 4. Tag `vX.Y.Z` and push it. `.github/workflows/deploy.yml` builds every platform, creates
-   the GitHub Release, ships iOS to TestFlight, macOS through notarization, and Android to
-   the Play internal track.
+   the GitHub Release, ships iOS to TestFlight, macOS through notarization, and submits
+   Android to the Play production track for review, with
+   `client/android/fastlane/metadata/android/en-US/changelogs/default.txt` as its
+   "What's new" text — update that file for every release. A manual run of the workflow
+   can send Android to the `alpha` or `internal` track instead.
 
 **Release notes are written by hand**, one file per tag: `packaging/release-notes/vX.Y.Z.md`,
 the file name matching the tag exactly. That file is the GitHub Release body, followed by a

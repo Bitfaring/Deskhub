@@ -127,7 +127,7 @@ void HostEngine::AttachSession(HostSource& st) {
     const deskhub::ScreenHostCallbacks cb = MakeScreenHostCallbacks(st, std::move(hooks));
 
     st.session = std::make_unique<deskhub::ScreenHostSession>(cb, st.offer, &viewerBudget_);
-    st.session->SetClipboardEnabled(opt_.clipboardSync);
+    st.session->SetClipboardEnabled(clipboardSync());
     st.netReady.store(true, std::memory_order_release);
 }
 
@@ -146,6 +146,7 @@ bool HostEngine::Start(const std::vector<deskhub::media::ShareSource>& sources,
     Stop();
 
     opt_ = opt;
+    clipboardSync_.store(opt.clipboardSync, std::memory_order_release);
     policy_ = std::move(policy);
     quit_.store(false);
     nextSourceId_ = 0;
@@ -350,7 +351,7 @@ HostSource* HostEngine::FindLiveSource(uint8_t sourceId) {
 }
 
 void HostEngine::OfferLocalClipboard(std::string text) {
-    if (!opt_.clipboardSync || !running()) return;
+    if (!clipboardSync() || !running()) return;
     std::lock_guard<std::mutex> lk(clipMutex_);
     pendingLocalClip_ = std::move(text);
 }
@@ -363,7 +364,20 @@ std::optional<std::string> HostEngine::TakeRemoteClipboard() {
     return text;
 }
 
+void HostEngine::SetClipboardSync(bool on) {
+    if (clipboardSync_.exchange(on, std::memory_order_acq_rel) == on) return;
+    LOGI("[Host] evt=clipboard_sync on=%d", on ? 1 : 0);
+    if (on) return;
+    std::lock_guard<std::mutex> lk(clipMutex_);
+    pendingLocalClip_.reset();
+    remoteClips_.clear();
+}
+
 void HostEngine::DrainLocalClipboard() {
+    const bool enabled = clipboardSync();
+    for (HostSource* st : live_)
+        if (st->session) st->session->SetClipboardEnabled(enabled);
+
     std::optional<std::string> text;
     {
         std::lock_guard<std::mutex> lk(clipMutex_);

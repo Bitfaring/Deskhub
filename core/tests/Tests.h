@@ -13,6 +13,7 @@ void RunLossGoodputTests();
 void RunScreenSessionTests();
 void RunScreenClientTests();
 void RunClipboardSyncTests();
+void RunClipboardInboxTests();
 void RunViewerFeedbackTests();
 void RunSourcePipelineTests();
 void RunViewerTableTests();

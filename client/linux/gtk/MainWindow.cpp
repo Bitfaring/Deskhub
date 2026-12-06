@@ -1930,8 +1930,20 @@ void MainWindow::SaveSettings() {
     ApplyTrayMode();
 
     deskhubp::SaveUiSettings(settings_);
+    ApplyClipboardSync();
     SyncUnattended();
     if (!hosting_ && !hostStarting_) ShowIdleHostState();
+}
+
+void MainWindow::ApplyClipboardSync() {
+    if (!hosting_) return;
+    share_.sharingHost().SetClipboardSync(settings_.clipboardSync);
+    if (settings_.clipboardSync) {
+        if (!clipTimerId_) clipTimerId_ = g_timeout_add(1000, OnClipboardTimer, this);
+        return;
+    }
+    if (clipTimerId_) g_source_remove(clipTimerId_);
+    clipTimerId_ = 0;
 }
 
 void MainWindow::ApplyTrayMode() {
