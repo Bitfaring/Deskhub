@@ -81,6 +81,7 @@ private:
 
     std::shared_ptr<ViewerWindow*> alive_;
 
+    std::string hostAddress_;
     std::string baseTitle_;
     std::string statusLine_;
     std::string shownTitle_;

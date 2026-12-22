@@ -19,6 +19,7 @@ void RunLocalSocketTests();
 void RunUnattendedPushTests();
 void RunUnattendedDaemonTests();
 void RunHostProfilesTests();
+void RunMutedHostsFileTests();
 void RunHostIdentityTests();
 void RunAccessRequestsFileTests();
 void RunPairingTokenFileTests();

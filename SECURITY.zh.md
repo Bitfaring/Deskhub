@@ -279,7 +279,8 @@ frame 耗时）、peer 的地址与 port、peer 发送的设备名、key fingerp
 桌面 app 与 `deskhub-cli` 共用该文件夹中的其余内容；`DESKHUB_CONFIG_DIR` 或 CLI 的
 `--config-dir` 可让两者将这些文件改放到另一个文件夹：`ui-settings.txt`（fps、bitrate、
 分辨率上限、port、view-only 开关、设备名、bind 地址以及其他开关）、`recent-hosts.txt`
-（最近连接的 10 个 host —— 地址、时间以及每个 host 自报的名称）、`host_key.pem`（本机唯一的
+（最近连接的 10 个 host —— 地址、时间以及每个 host 自报的名称）、`muted-hosts.txt`（保持静音的
+host 的 fingerprint）、`host_key.pem`（本机唯一的
 私钥 —— 它在两种角色下都是 fingerprint 背后的 identity；取得它的人既可冒充本机作为 host，
 *也*可在允许本机的任何地方登录）、`authorized_keys`（允许接入本 host 的 client public key，
 各带其 label）、`known_hosts`（本机信任的 host —— 固定的 fingerprint、首次与最后一次见到它

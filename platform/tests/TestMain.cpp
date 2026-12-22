@@ -82,6 +82,7 @@ int main() {
 
     std::printf("--- client: saved hosts and their pinned keys ---\n");
     RunHostProfilesTests();
+    RunMutedHostsFileTests();
 
     std::printf("--- session: pairing a machine, and letting it back in later ---\n");
     RunAuthNegotiationTests();

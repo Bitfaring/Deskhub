@@ -89,6 +89,12 @@ void dh_set_share_files(bool on);
 bool dh_play_audio(void);
 void dh_set_play_audio(bool on);
 
+bool dh_host_muted(const char* address);
+void dh_set_host_muted(const char* address, bool muted);
+
+int dh_last_page(void);
+void dh_set_last_page(int page);
+
 bool dh_start_hidden(void);
 void dh_set_start_hidden(bool on);
 

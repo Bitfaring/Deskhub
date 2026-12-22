@@ -42,6 +42,11 @@ private:
         kPageDevices = 2,
         kPageSettings = 3,
         kPageCount = 4 };
+    static_assert(kPageHost == int(deskhub::ui::SidebarPage::Host) &&
+                      kPageClient == int(deskhub::ui::SidebarPage::Client) &&
+                      kPageDevices == int(deskhub::ui::SidebarPage::Devices) &&
+                      kPageSettings == int(deskhub::ui::SidebarPage::Settings),
+        "the saved last page is an index into the sidebar");
 
     enum class HostShareState { kIdle,
         kStarting,
@@ -87,6 +92,7 @@ private:
     void BuildHostSettings(GtkWidget* host);
     void BuildGeneralSettings(GtkWidget* general);
     void SelectPage(int page);
+    void OpenPickedPage(int page);
 
     void RefreshPairedDevices();
     void BuildThisMachineSection(GtkWidget* box);

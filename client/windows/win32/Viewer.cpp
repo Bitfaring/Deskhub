@@ -19,6 +19,7 @@
 #include "deskhub/session/client/OpenViewers.h"
 #include "deskhub/ui/Strings.h"
 #include "deskhubp/ffi/ScreenFfi.h"
+#include "deskhubp/system/MutedHostsFile.h"
 #include "deskhubp/system/UiSettingsStore.h"
 #include "AppIcon.h"
 #include "FlatButton.h"
@@ -106,6 +107,7 @@ struct ViewerFrame {
     uint32_t fittedW = 0, fittedH = 0;
     deskhub::LocalCursorState cursor;
     deskhub::media::AudioMuteState sound;
+    std::string hostAddress;
     bool fullScreen = false;
     WINDOWPLACEMENT windowed{sizeof(WINDOWPLACEMENT)};
 
@@ -202,6 +204,7 @@ struct ViewerFrame {
     void ToggleSound() {
         sound.Toggle();
         dh_screen_set_audio_muted(session, sound.muted());
+        deskhubp::RememberHostMuted(hostAddress, sound.muted());
         if (soundButton) {
             SetWindowTextW(soundButton, FromUtf8(sound.ButtonLabel()).c_str());
             Relayout();
@@ -359,6 +362,8 @@ std::unique_ptr<ViewerFrame> OpenFrame(const std::string& addr, uint8_t sourceId
 
     f->openCount = &openCount;
     f->viewOnly = !control;
+    f->hostAddress = addr;
+    f->sound = deskhub::media::AudioMuteState(deskhubp::IsHostMuted(addr));
     f->baseTitle = deskhub::ViewerBaseTitle(nameUtf8);
 
     const std::wstring initialTitle = FromUtf8(f->baseTitle);
@@ -416,6 +421,7 @@ std::unique_ptr<ViewerFrame> OpenFrame(const std::string& addr, uint8_t sourceId
         DestroyWindow(f->hwnd);
         return nullptr;
     }
+    dh_screen_set_audio_muted(f->session, f->sound.muted());
 
     if (control) f->input.Attach(f->video, f->session);
 

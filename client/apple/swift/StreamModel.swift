@@ -18,8 +18,11 @@ final class StreamModel {
 
     var cursorHidden = true
     let playsSound = dh_play_audio()
-    var soundMuted = false {
-        didSet { session?.setAudioMuted(soundMuted) }
+    var soundMuted: Bool {
+        didSet {
+            session?.setAudioMuted(soundMuted)
+            dh_set_host_muted(address, soundMuted)
+        }
     }
 
     private var session: ScreenSession?
@@ -30,6 +33,7 @@ final class StreamModel {
 
     init(address: String, sourceId: UInt8, sourceName: String, control: Bool = true) {
         self.address = address
+        soundMuted = dh_host_muted(address)
         self.control = control
         self.sourceId = sourceId
         self.sourceName = sourceName

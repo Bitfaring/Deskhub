@@ -235,6 +235,9 @@ int main() {
     std::printf("--- ui: recent devices list (parse, touch, cap) ---\n");
     RunRecentDevicesTests();
 
+    std::printf("--- ui: hosts whose sound stays muted ---\n");
+    RunMutedHostsTests();
+
     std::printf("--- ui: saved hosts (name, address, pinned key) ---\n");
     RunHostProfilesTests();
 

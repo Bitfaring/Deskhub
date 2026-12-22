@@ -82,6 +82,7 @@ void RunHostRowsTests();
 void RunShellPickerTests();
 void RunTransferViewTests();
 void RunRecentDevicesTests();
+void RunMutedHostsTests();
 void RunHostProfilesTests();
 void RunUiSettingsTests();
 void RunCliCommandTests();

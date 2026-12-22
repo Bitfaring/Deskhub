@@ -217,6 +217,7 @@ add_library(platform STATIC
     src/audio/AudioBroadcaster.cpp
     src/system/TrustStoreFile.cpp
     src/system/RecentDevicesFile.cpp
+    src/system/MutedHostsFile.cpp
     src/system/AuthorizedKeysFile.cpp
     src/system/AccessRequestsFile.cpp
     src/system/PairingTokenFile.cpp
@@ -373,6 +374,7 @@ if(DESKHUB_PLATFORM_TESTS)
         tests/system/ClockTests.cpp
         tests/system/DeviceNameTests.cpp
         tests/system/MemoryFootprintTests.cpp
+        tests/system/MutedHostsFileTests.cpp
         tests/system/RandomTests.cpp
     )
     target_link_libraries(platform_tests PRIVATE platform)
