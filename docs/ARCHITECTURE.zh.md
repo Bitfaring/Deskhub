@@ -449,8 +449,8 @@ App Group container 内的 `.deskhub` 文件夹、Android 上的内部存储；`
 与最后地址）、`access_requests`（等待 Approve 或 Deny 的 connection request —— 每条一
 行，包括时间、地址，以及以设备名称为 label 的 public key，被拒绝的一条以 `denied` 为前缀；
 最多 16 条，每条 10 分钟后丢弃）、`pairing_tokens`（当前有效的
-QR token 及其过期时间）、`ui-settings.txt`（包括设备名称）、`recent-hosts.txt`（地址、
-上次连接时间与 host 名称）、Linux 上的 `portal-restore-token.txt`（桌面针对所选屏幕签发
+QR token 及其过期时间）、`ui-settings.txt`（包括设备名称与上次的侧边栏页面）、`recent-hosts.txt`（地址、
+上次连接时间与 host 名称）、`muted-hosts.txt`（viewer 保持静音的 host 的 fingerprint，最多 256 个）、Linux 上的 `portal-restore-token.txt`（桌面针对所选屏幕签发
 的 token），以及每次运行的 log（只保留最新的十份，`kKeptSessionLogs`）。任何地方都不保存 passcode —— 旧版
 `ui-settings.txt` 中的 `passcode=` 行会在加载时被移除，已停用的 `paired_devices`、其激活
 标记以及 `auth_salt` 会被删除 —— 也没有 `client_key*.pem`：旧版本保留的这些文件会被忽

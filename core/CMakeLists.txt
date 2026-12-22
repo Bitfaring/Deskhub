@@ -92,6 +92,7 @@ add_library(core STATIC
     src/ui/ShellPicker.cpp
     src/ui/TransferView.cpp
     src/ui/RecentDevices.cpp
+    src/ui/MutedHosts.cpp
     src/ui/HostProfiles.cpp
     src/ui/UiSettings.cpp
     src/ui/AutostartConfig.cpp
@@ -215,6 +216,7 @@ if(DESKHUB_CORE_TESTS)
         tests/ui/ShellPickerTests.cpp
         tests/ui/TransferViewTests.cpp
         tests/ui/RecentDevicesTests.cpp
+        tests/ui/MutedHostsTests.cpp
         tests/ui/HostProfilesTests.cpp
         tests/ui/UiSettingsTests.cpp
         tests/ui/AutostartConfigTests.cpp

@@ -18,6 +18,15 @@ void TestStartsAudible() {
     Check(std::string(st.ButtonLabel()) == ui::kMuteSoundButton, "audible: offers to mute");
 }
 
+void TestStartsMutedWhenRemembered() {
+    std::printf("[mute] a viewer of a muted host starts silent...\n");
+    AudioMuteState st(true);
+    Check(st.muted(), "the remembered choice is applied");
+    Check(std::string(st.ButtonLabel()) == ui::kUnmuteSoundButton, "and the button offers sound");
+    st.Toggle();
+    Check(!st.muted(), "one toggle brings the sound back");
+}
+
 void TestToggleFlipsAndLabelsFollow() {
     std::printf("[mute] the toggle flips the sound and the button says what it will do...\n");
     AudioMuteState st;
@@ -35,5 +44,6 @@ void TestToggleFlipsAndLabelsFollow() {
 
 void RunAudioMuteTests() {
     TestStartsAudible();
+    TestStartsMutedWhenRemembered();
     TestToggleFlipsAndLabelsFollow();
 }

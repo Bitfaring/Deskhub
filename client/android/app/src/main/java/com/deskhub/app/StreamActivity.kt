@@ -121,7 +121,7 @@ class StreamActivity : ComponentActivity() {
         currentSourceId = intent.getIntExtra("source", 0)
         sources = readSources(intent)
         screenPx = NativeClient.screenSizePx(this)
-        NativeClient.setAudioMuted(false)
+        NativeClient.setAudioMuted(NativeClient.hostMuted(address))
         session =
             NativeClient.nativeStart(
                 address,
@@ -271,7 +271,7 @@ private fun StreamScreen(
 
     var keyboardOn by remember { mutableStateOf(false) }
     val playsSound = remember { NativeClient.playAudio() }
-    var soundMuted by remember { mutableStateOf(false) }
+    var soundMuted by remember { mutableStateOf(NativeClient.hostMuted(address)) }
     var keyView by remember { mutableStateOf<KeyInputView?>(null) }
     LaunchedEffect(keyboardOn) {
         val v = keyView ?: return@LaunchedEffect
@@ -485,6 +485,7 @@ private fun StreamScreen(
                     onToggleSound = {
                         soundMuted = !soundMuted
                         NativeClient.setAudioMuted(soundMuted)
+                        NativeClient.setHostMuted(address, soundMuted)
                     },
                     onSwitchSource = onSwitchSource,
                     onCollapse = { controlsOpen = false },

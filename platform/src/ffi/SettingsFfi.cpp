@@ -12,6 +12,7 @@
 #include "deskhubp/ffi/FfiText.h"
 #include "deskhubp/net/NetInfo.h"
 #include "deskhubp/system/Autostart.h"
+#include "deskhubp/system/MutedHostsFile.h"
 #include "deskhubp/system/UiSettingsStore.h"
 
 namespace {
@@ -224,6 +225,25 @@ bool dh_play_audio(void) {
 void dh_set_play_audio(bool on) {
     ui::UiSettings out = deskhubp::LoadUiSettings();
     out.playAudio = on;
+    deskhubp::SaveUiSettings(out);
+}
+
+bool dh_host_muted(const char* address) {
+    return address && deskhubp::IsHostMuted(address);
+}
+
+void dh_set_host_muted(const char* address, bool muted) {
+    if (address) deskhubp::RememberHostMuted(address, muted);
+}
+
+int dh_last_page(void) {
+    return int(deskhubp::LoadUiSettings().lastPage);
+}
+
+void dh_set_last_page(int page) {
+    if (page < int(ui::SidebarPage::Host) || page > int(ui::SidebarPage::Settings)) return;
+    ui::UiSettings out = deskhubp::LoadUiSettings();
+    out.lastPage = ui::SidebarPage(page);
     deskhubp::SaveUiSettings(out);
 }
 

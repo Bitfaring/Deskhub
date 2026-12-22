@@ -8,6 +8,7 @@
 
 #include "deskhubp/diag/Log.h"
 #include "deskhubp/ffi/ClientFfi.h"
+#include "deskhubp/system/MutedHostsFile.h"
 #include "deskhubp/system/UiSettingsStore.h"
 #include "gtk/GtkUtil.h"
 
@@ -98,6 +99,9 @@ void ViewerWindow::PostToMain(std::function<void(ViewerWindow&)> fn) {
 bool ViewerWindow::Build(const NetAddr& server, uint8_t sourceId, const std::string& sourceName,
     bool control) {
     control_ = control;
+    hostAddress_ = server.ToString();
+    sound_ = deskhub::media::AudioMuteState(deskhubp::IsHostMuted(hostAddress_));
+    loop_.SetAudioMuted(sound_.muted());
     baseTitle_ = deskhub::ViewerBaseTitle(sourceName);
     alive_ = std::make_shared<ViewerWindow*>(this);
 
@@ -390,6 +394,7 @@ void ViewerWindow::ToggleLocalCursor() {
 void ViewerWindow::ToggleSound() {
     sound_.Toggle();
     loop_.SetAudioMuted(sound_.muted());
+    deskhubp::RememberHostMuted(hostAddress_, sound_.muted());
     if (soundButton_) gtk_button_set_label(GTK_BUTTON(soundButton_), sound_.ButtonLabel());
 }
 

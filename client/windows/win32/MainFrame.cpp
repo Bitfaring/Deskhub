@@ -125,6 +125,11 @@ enum Page { kPageHost = 0,
     kPageSettings = 3,
     kPageCount = 4 };
 
+static_assert(kPageHost == int(ui::SidebarPage::Host) && kPageClient == int(ui::SidebarPage::Client) &&
+                  kPageDevices == int(ui::SidebarPage::Devices) &&
+                  kPageSettings == int(ui::SidebarPage::Settings),
+    "the saved last page is an index into the sidebar");
+
 const char* const kPageLabels[kPageCount] = {ui::kSidebarHost, ui::kSidebarClient,
     ui::kSidebarDevices, ui::kSidebarSettings};
 
@@ -636,6 +641,7 @@ private:
     void ConnectSavedHost(const std::string& endpoint);
 
     void SelectPage(int page);
+    void OpenPickedPage(int page);
     void RefreshDeviceList();
     void OnShare(ShareTrigger trigger = ShareTrigger::kUser);
     void BeginAutoShare();
@@ -889,7 +895,7 @@ MainFrame::MainFrame() : wxFrame(nullptr, wxID_ANY, ToWx(ui::kAppTitle)) {
     SyncUnattended();
     RefreshAccessRequests();
     RefreshDeviceList();
-    SelectPage(kPageClient);
+    SelectPage(int(settings_.lastPage));
     ApplyTrayMode();
 
     if (settings_.autoShare) {
@@ -953,7 +959,7 @@ wxWindow* MainFrame::BuildSidebar() {
     sizer->Add(title, wxSizerFlags().Border(wxALL, FromDIP(16)));
 
     for (int i = 0; i < kPageCount; ++i) {
-        auto* item = new NavItem(panel, ToWx(kPageLabels[i]), [this, i] { SelectPage(i); });
+        auto* item = new NavItem(panel, ToWx(kPageLabels[i]), [this, i] { OpenPickedPage(i); });
         sizer->Add(item, wxSizerFlags().Expand().Border(wxLEFT | wxRIGHT | wxBOTTOM, FromDIP(10)));
         pageButtons_[i] = item;
     }
@@ -1797,6 +1803,12 @@ wxWindow* MainFrame::BuildSettingsPage(wxWindow* parent) {
     panel->SetSizer(outer);
     panel->FitInside();
     return panel;
+}
+
+void MainFrame::OpenPickedPage(int page) {
+    SelectPage(page);
+    settings_.lastPage = ui::SidebarPage(page);
+    deskhubp::SaveUiSettings(settings_);
 }
 
 void MainFrame::SelectPage(int page) {

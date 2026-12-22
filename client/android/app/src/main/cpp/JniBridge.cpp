@@ -670,6 +670,17 @@ Java_com_deskhub_app_NativeClient_nativeSetAudioMuted(JNIEnv*, jobject, jboolean
     dh_screen_set_audio_muted(g_session, g_soundMuted);
 }
 
+JNIEXPORT jboolean JNICALL
+Java_com_deskhub_app_NativeClient_nativeHostMuted(JNIEnv* env, jobject, jstring address) {
+    return dh_host_muted(FromJString(env, address).c_str()) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT void JNICALL
+Java_com_deskhub_app_NativeClient_nativeSetHostMuted(JNIEnv* env, jobject, jstring address,
+    jboolean muted) {
+    dh_set_host_muted(FromJString(env, address).c_str(), muted == JNI_TRUE);
+}
+
 JNIEXPORT jstring JNICALL
 Java_com_deskhub_app_NativeClient_nativeSoundButtonLabel(JNIEnv* env, jobject, jboolean muted) {
     return env->NewStringUTF(dh_sound_button_label(muted == JNI_TRUE));

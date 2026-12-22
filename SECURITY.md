@@ -335,7 +335,8 @@ The desktop apps and `deskhub-cli` share the rest of that folder; `DESKHUB_CONFI
 or the CLI's `--config-dir` points both at another folder for these files:
 `ui-settings.txt` (fps, bitrate, resolution cap, port, the view-only switch, the device
 name, the bind address and the other toggles), `recent-hosts.txt` (the last 10
-hosts you connected to — address, when, and the name each host reported), `host_key.pem`
+hosts you connected to — address, when, and the name each host reported), `muted-hosts.txt`
+(fingerprints of the hosts you keep muted), `host_key.pem`
 (this machine's one private key — the identity behind its fingerprint in both roles;
 anyone who copies it can impersonate this machine as a host *and* sign in wherever this
 machine is allowed), `authorized_keys` (the client public keys allowed into this host,

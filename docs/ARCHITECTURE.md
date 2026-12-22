@@ -528,8 +528,9 @@ waiting for Approve or Deny — time, address and the public key labelled with t
 device's name, one line each, a denied one prefixed `denied`; at most 16, each dropped
 after 10 minutes),
 `pairing_tokens` (the QR tokens currently live, with their expiry), `ui-settings.txt`
-(including the device name), `recent-hosts.txt` (address, last-connected time and host
-name), `portal-restore-token.txt` on Linux (the desktop's own token for the screens
+(including the device name and the last sidebar page), `recent-hosts.txt` (address,
+last-connected time and host name), `muted-hosts.txt` (fingerprints of the hosts whose
+sound the viewer keeps muted, at most 256), `portal-restore-token.txt` on Linux (the desktop's own token for the screens
 picked in its screen-sharing dialog), and per-run logs (only the newest ten are kept, `kKeptSessionLogs`).
 No passcode is stored anywhere — a `passcode=` line an older `ui-settings.txt` carried
 is dropped when the file loads, and the retired `paired_devices`, its activation marker

@@ -515,6 +515,20 @@ object NativeClient {
 
     fun setAudioMuted(muted: Boolean) = nativeSetAudioMuted(muted)
 
+    private external fun nativeHostMuted(address: String): Boolean
+
+    private external fun nativeSetHostMuted(
+        address: String,
+        muted: Boolean,
+    )
+
+    fun hostMuted(address: String): Boolean = nativeHostMuted(address)
+
+    fun setHostMuted(
+        address: String,
+        muted: Boolean,
+    ) = nativeSetHostMuted(address, muted)
+
     fun soundButtonLabel(muted: Boolean): String = nativeSoundButtonLabel(muted)
 
     fun clipTake(): String = nativeClipTake()

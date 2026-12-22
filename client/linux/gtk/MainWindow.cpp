@@ -606,7 +606,7 @@ void MainWindow::Build(GtkApplication* app) {
 
     ApplyTrayMode();
     gtk_widget_show_all(window_);
-    SelectPage(kPageClient);
+    SelectPage(int(settings_.lastPage));
 
     g_signal_connect(gtk_widget_get_screen(window_), "monitors-changed",
         G_CALLBACK(OnMonitorsChanged), this);
@@ -1793,6 +1793,12 @@ GtkWidget* MainWindow::BuildSettingsPage() {
     return WrapPage(box);
 }
 
+void MainWindow::OpenPickedPage(int page) {
+    SelectPage(page);
+    settings_.lastPage = ui::SidebarPage(page);
+    deskhubp::SaveUiSettings(settings_);
+}
+
 void MainWindow::SelectPage(int page) {
     static const char* const kNames[] = {"host", "client", "devices", "settings"};
     gtk_stack_set_visible_child_name(GTK_STACK(stack_), kNames[page]);
@@ -1817,7 +1823,7 @@ void MainWindow::SelectPage(int page) {
 
 void MainWindow::OnNavClicked(GtkButton* b, gpointer user) {
     auto* self = static_cast<MainWindow*>(user);
-    self->SelectPage(GPOINTER_TO_INT(g_object_get_data(G_OBJECT(b), "deskhub-page")));
+    self->OpenPickedPage(GPOINTER_TO_INT(g_object_get_data(G_OBJECT(b), "deskhub-page")));
 }
 
 std::string MainWindow::HostPortDetail() const {

@@ -5,6 +5,9 @@ namespace deskhub::media {
 
 class AudioMuteState {
 public:
+    AudioMuteState() = default;
+    explicit AudioMuteState(bool muted) : muted_(muted) {}
+
     void Toggle() {
         muted_ = !muted_;
     }

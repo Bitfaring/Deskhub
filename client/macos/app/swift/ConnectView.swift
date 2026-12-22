@@ -29,7 +29,7 @@ struct MainMenuView: View {
 
     @State private var recent = RecentDevicesModel()
     @State private var page: DeskhubPage =
-        StartPage.index().flatMap(DeskhubPage.init(rawValue:)) ?? .client
+        StartPage.index().flatMap(DeskhubPage.init(rawValue:)) ?? DeskhubPage(rawValue: Int(dh_last_page())) ?? .client
     @State private var shareAlert = ""
     @State private var accessibilityWarning = false
     @State private var addressMissing = false
@@ -38,7 +38,7 @@ struct MainMenuView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            MainMenuSidebar(page: $page)
+            MainMenuSidebar(page: pickedPage)
             ScrollView {
                 page(for: page).padding(16)
             }
@@ -87,6 +87,17 @@ struct MainMenuView: View {
                 + "them until Deskhub has Accessibility permission. The other "
                 + "machine will see this Mac but not control it.")
         }
+    }
+
+    private var pickedPage: Binding<DeskhubPage> {
+        Binding(
+            get: { page },
+            set: { picked in
+                page = picked
+                guard !StartPage.isScreenshotRun else { return }
+                dh_set_last_page(Int32(picked.rawValue))
+            }
+        )
     }
 
     @ViewBuilder

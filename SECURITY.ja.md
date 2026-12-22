@@ -335,7 +335,8 @@ iOS は同じ行をシステムの log（logcat、Xcode のコンソール）に
 フォルダを別の場所に向けることができる。保存されるのは次のとおりである。
 `ui-settings.txt`（fps、bitrate、解像度の上限、port、view-only の
 スイッチ、デバイス名、bind アドレス、その他のトグル）、`recent-hosts.txt`（直近 10 件
-の接続先 host —— アドレス、その時刻、各 host が名乗った名前）、`host_key.pem`（本マシン
+の接続先 host —— アドレス、その時刻、各 host が名乗った名前）、`muted-hosts.txt`（ミュートした
+ままにする host の fingerprint）、`host_key.pem`（本マシン
 唯一の秘密鍵。両方の役割における fingerprint の背後にある identity であり、入手した者は
 host として本マシンになりすませる*上に*、本マシンが許可されているあらゆる場所に sign in
 できる）、`authorized_keys`（この host に受け入れられる client public key とそれぞれの

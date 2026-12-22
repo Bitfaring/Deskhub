@@ -63,6 +63,8 @@ void ApplyKeyValue(UiSettings& out, std::string_view key, std::string_view value
     if (key == "unattended") out.unattended = *v != 0;
     if (key == "share_terminal") out.shareTerminal = *v != 0;
     if (key == "share_files") out.shareFiles = *v != 0;
+    if (key == "last_page" && *v <= uint32_t(SidebarPage::Settings))
+        out.lastPage = SidebarPage(*v);
 }
 
 }
@@ -146,6 +148,7 @@ std::string SerializeUiSettings(const UiSettings& settings) {
     out += std::string("share_terminal=") + (settings.shareTerminal ? "1" : "0") + '\n';
     out += std::string("share_files=") + (settings.shareFiles ? "1" : "0") + '\n';
     out += "transfer_dir=" + TruncateSettingsPath(settings.transferDir) + '\n';
+    out += "last_page=" + std::to_string(uint32_t(settings.lastPage)) + '\n';
     return out;
 }
 
@@ -159,6 +162,7 @@ UiSettings UnattendedHostSettings(const UiSettings& settings) {
     forHost.startHidden = false;
     forHost.shareTerminal = false;
     forHost.shareFiles = false;
+    forHost.lastPage = SidebarPage::Client;
     return forHost;
 }
 

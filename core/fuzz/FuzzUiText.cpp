@@ -1,3 +1,4 @@
+#include "deskhub/ui/MutedHosts.h"
 #include "deskhub/ui/RecentDevices.h"
 #include "deskhub/ui/UiSettings.h"
 
@@ -13,6 +14,9 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
 
     const auto devices = deskhub::ui::ParseRecentDevices(text);
     deskhub::ui::ParseRecentDevices(deskhub::ui::SerializeRecentDevices(devices));
+
+    const auto muted = deskhub::ui::ParseMutedHosts(text);
+    deskhub::ui::ParseMutedHosts(deskhub::ui::SerializeMutedHosts(muted));
 
     return 0;
 }

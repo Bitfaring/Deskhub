@@ -8,6 +8,13 @@
 
 namespace deskhub::ui {
 
+enum class SidebarPage : uint8_t {
+    Host = 0,
+    Client = 1,
+    Devices = 2,
+    Settings = 3,
+};
+
 struct UiSettings {
     uint32_t fps = 60;
     uint32_t bitrateMbps = 20;
@@ -28,6 +35,7 @@ struct UiSettings {
     bool shareTerminal = true;
     bool shareFiles = true;
     std::string transferDir{};
+    SidebarPage lastPage = SidebarPage::Client;
 
     bool operator==(const UiSettings&) const = default;
 };

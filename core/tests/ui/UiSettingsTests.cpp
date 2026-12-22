@@ -29,6 +29,7 @@ void TestRoundTrip() {
     s.unattended = true;
     s.shareTerminal = false;
     s.shareFiles = false;
+    s.lastPage = ui::SidebarPage::Host;
     Check(ui::ParseUiSettings(ui::SerializeUiSettings(s)) == s,
         "serialize then parse is identity");
 }
@@ -63,6 +64,7 @@ void TestUnattendedHostKeepsOnlySharingChoices() {
     ui::UiSettings unticked = s;
     unticked.shareTerminal = false;
     unticked.shareFiles = false;
+    unticked.lastPage = ui::SidebarPage::Host;
     Check(host.fps == 30 && host.port == 48000 && !host.allowInput && host.deviceName == "office",
         "frame rate, port, control and the device name carry over");
     Check(!host.shareAudio && !host.playAudio && !host.clipboardSync,
@@ -130,6 +132,19 @@ void TestHostServiceTicksPersist() {
     Check(text.find("share_terminal=1\n") != std::string::npos &&
               text.find("share_files=0\n") != std::string::npos,
         "both keys are written");
+}
+
+void TestLastPagePersists() {
+    std::printf("[settings] the app reopens on the page picked last...\n");
+    Check(ui::UiSettings{}.lastPage == ui::SidebarPage::Client, "a first launch opens Client");
+    Check(ui::ParseUiSettings("last_page=0").lastPage == ui::SidebarPage::Host,
+        "a machine used as a host reopens on Host");
+    Check(ui::ParseUiSettings("last_page=3").lastPage == ui::SidebarPage::Settings,
+        "the last page in the sidebar is accepted");
+    Check(ui::ParseUiSettings("last_page=4").lastPage == ui::SidebarPage::Client,
+        "a page that does not exist falls back to Client");
+    Check(ui::ParseUiSettings("last_page=x").lastPage == ui::SidebarPage::Client,
+        "and so does junk");
 }
 
 void TestDeviceNamePersistence() {
@@ -280,6 +295,7 @@ void RunUiSettingsTests() {
     TestBindIpPersistence();
     TestBehaviorTogglesPersist();
     TestHostServiceTicksPersist();
+    TestLastPagePersists();
     TestDeviceNamePersistence();
     TestLegacySettingsAreDiscarded();
     TestRetiredSecretsAreStrippedFromTheFile();

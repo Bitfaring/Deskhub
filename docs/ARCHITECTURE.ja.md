@@ -525,8 +525,8 @@ TLS certificate は起動ごとに構築され、ディスク上には quiche �
 `known_hosts`（fingerprint を key とする信頼済み host。名前と最後のアドレスを伴う）、
 `access_requests`（Approve または Deny を待つ接続要求 —— 時刻、アドレス、デバイス名を
 ラベルとした public key を 1 行ずつ。拒否済みのものには `denied` を前置する。最大 16 件、それぞれ 10 分後に破棄）、`pairing_tokens`（現在有効な QR token と
-その期限）、`ui-settings.txt`（デバイス名を含む）、`recent-hosts.txt`（アドレス、最終
-接続時刻、host の名前）、Linux では `portal-restore-token.txt`（選択した画面に対して
+その期限）、`ui-settings.txt`（デバイス名と前回のサイドバーページを含む）、`recent-hosts.txt`（アドレス、最終
+接続時刻、host の名前）、`muted-hosts.txt`（viewer がミュートしたままにする host の fingerprint、最大 256 件）、Linux では `portal-restore-token.txt`（選択した画面に対して
 デスクトップが発行した token）、および実行ごとの log（最新の 10 件だけを残す。`kKeptSessionLogs`）である。
 passcode はどこにも保存されない —— 古い `ui-settings.txt` にあった `passcode=` 行は
 読み込み時に取り除かれ、廃止された `paired_devices`、その有効化マーカー、`auth_salt` は
