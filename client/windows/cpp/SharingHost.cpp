@@ -25,6 +25,7 @@
 #include "deskhubp/diag/Log.h"
 #include "deskhubp/input/LocalInput.h"
 #include "deskhubp/system/Clock.h"
+#include "encode/EncodingGpu.h"
 #include "encode/IVideoEncoder.h"
 #include "input/InputInjector.h"
 #include "net/Firewall.h"
@@ -176,7 +177,7 @@ bool SharingHost::Start(const std::vector<ShareSource>& sources, const ShareOpti
     policy.status = deskhubp::MakeDefaultStatusHooks<SourcePipeline>();
 
     policy.preflight = [gpu] {
-        if (!CreateBestDevice({GpuVendor::Nvidia, GpuVendor::Intel, GpuVendor::Amd}, *gpu))
+        if (!ChooseEncodingGpu(*gpu))
             return std::string("Failed to create a D3D11 device.");
         Microsoft::WRL::ComPtr<ID3D10Multithread> mt;
         if (SUCCEEDED(gpu->device.As(&mt))) mt->SetMultithreadProtected(TRUE);
@@ -212,12 +213,12 @@ bool SharingHost::Start(const std::vector<ShareSource>& sources, const ShareOpti
         return p;
     };
 
-    policy.source.startCapture = [engine](deskhubp::HostSource& st) {
+    policy.source.startCapture = [engine, gpu](deskhubp::HostSource& st) {
         SourcePipeline* p = &Pipeline(st);
         const uint32_t fps = engine->options().fps;
         const uint32_t maxDim = engine->options().maxDim;
 
-        if (!CreateBestDevice({GpuVendor::Nvidia, GpuVendor::Intel, GpuVendor::Amd}, p->gpu)) {
+        if (!OpenSameGpu(*gpu, p->gpu)) {
             LOGE("[Host][%s] Failed to create a D3D11 device for this source.",
                 p->name.c_str());
             p->failed.store(true);
@@ -242,9 +243,9 @@ bool SharingHost::Start(const std::vector<ShareSource>& sources, const ShareOpti
             p->encoder = CreateEncoder(p->gpu.device.Get(), cfg);
             if (!p->encoder) {
                 LOGE(
-                    "[Host][%s] No usable encoder backend (NVENC + Media Foundation"
+                    "[Host][%s] No usable encoder backend on %ls (NVENC + Media Foundation"
                     " both failed).",
-                    p->name.c_str());
+                    p->name.c_str(), p->gpu.description.c_str());
                 p->failed.store(true);
                 return false;
             }

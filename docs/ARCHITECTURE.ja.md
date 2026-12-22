@@ -878,6 +878,15 @@ scaling の 2 つの判定とともに実行する（共有 runner には時間�
   入力を左右する場合、フォールバックは必須とすること。性能が低下する動作を選ぶことは
   選択肢であるが、通知なく機能が完全に無効になることは選択肢ではない。
 
+- **最初に device を作成できた GPU ではなく、エンコードできる GPU を選ぶ。** D3D11 device は
+  どの adapter でも作成できるため、古い NVIDIA GPU と Intel グラフィックスを併せ持つノート PC は
+  常に NVIDIA 側で host していた。その driver は NVENC には古すぎ、続いて Media Foundation には
+  Intel の encoder と NVIDIA の device が渡されていた：`SET_D3D_MANAGER failed: 0x80070057`。
+  現在は `ChooseEncodingGpu` が共有の開始前に各 adapter で実際に encoder を開き、すべての
+  source が成功した adapter を使用する。`MfEncoder` は `MFT_ENUM_ADAPTER_LUID` を `MFTEnum2` に
+  渡し、自身の adapter の MFT だけを列挙する。この attribute は列挙への入力であり、
+  `IMFActivate` から読み戻すことはできない。
+
 - **追随できない送信側は、損失のないリンクとまったく同じ挙動を示す。**
   `BitrateController` に与えられていたものはすべて viewer の `Feedback` から得られ、
   そのうち実際に使うのは loss だけである（RTT と受信レートは表示用）。そのため制御ループ

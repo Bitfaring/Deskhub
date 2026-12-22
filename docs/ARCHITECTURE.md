@@ -884,6 +884,15 @@ line.
   control input, make the fallback mandatory: degrading to "slower" is a choice, silently
   degrading to "never" is not.
 
+- **Pick the GPU that can encode, not the first one that opens a device**: a D3D11 device
+  opens on any adapter, so a laptop with an old NVIDIA GPU beside Intel graphics always
+  hosted on the NVIDIA one, whose driver was too old for NVENC, and Media Foundation was
+  then handed the Intel encoder with an NVIDIA device: `SET_D3D_MANAGER failed: 0x80070057`.
+  `ChooseEncodingGpu` now opens a real encoder on each adapter in turn before sharing
+  starts and every source uses the adapter that passed. `MfEncoder` lists only the MFTs of
+  its own adapter, by passing `MFT_ENUM_ADAPTER_LUID` to `MFTEnum2`; that attribute is an
+  input to the enumeration and cannot be read back from an `IMFActivate`.
+
 - **A sender that cannot keep up looks exactly like a clean link**: everything
   `BitrateController` was fed came from the viewer's `Feedback` — and of that it acts
   only on loss; RTT and receive rate are there to be displayed — so nothing in the loop

@@ -32,6 +32,7 @@ add_library(deskhub_win_core STATIC
     encode/MfEncoder.cpp
     encode/NvencEncoder.cpp
     encode/EncoderFactory.cpp
+    encode/EncodingGpu.cpp
 
     decode/MfDecoder.cpp
     decode/PanelRenderer.cpp

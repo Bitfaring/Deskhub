@@ -734,6 +734,14 @@ runner 上与 base commit 的 A/B 结果（偏移仅作为警告，不导致失�
   优先尝试在线的 `codecapi` 路径。当按设备而异的 capability 控制着某一路控制输入时，
   回退必须是强制的：降级为更低性能是一种选择，静默降级为完全不生效则不是。
 
+- **应选择能够编码的 GPU，而不是第一个能创建 device 的 GPU。** D3D11 device 在任何 adapter
+  上都能创建，因此一台旧 NVIDIA GPU 与 Intel 显卡并存的笔记本始终在 NVIDIA 上 host；其
+  driver 对 NVENC 来说过旧，随后 Media Foundation 又拿到 Intel encoder 与 NVIDIA device 的
+  组合：`SET_D3D_MANAGER failed: 0x80070057`。现在 `ChooseEncodingGpu` 会在共享开始前依次在每个
+  adapter 上打开真实的 encoder，所有 source 都使用通过的那个 adapter。`MfEncoder` 将
+  `MFT_ENUM_ADAPTER_LUID` 传给 `MFTEnum2`，只列出自身 adapter 的 MFT；该 attribute 是枚举的
+  输入，无法从 `IMFActivate` 读回。
+
 - **跟不上的发送方与无丢失的链路表现完全相同。** `BitrateController` 获得的一切都来自
   viewer 的 `Feedback` —— 而其中它只依据 loss 行动，RTT 与接收速率仅用于显示 —— 因此
   控制环中没有任何组件能够判断落后的是发送方自身。在一台为两个 viewer 提供 host 的 Pixel 4 上实测：frame 离开 encoder 时已滞后
