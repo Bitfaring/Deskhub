@@ -11,6 +11,7 @@
 #include <icodecapi.h>
 #include <d3d11.h>
 #include <d3d11_1.h>
+#include <dxgi.h>
 #include <wrl/client.h>
 #include <cstdio>
 #include <span>
@@ -76,17 +77,51 @@ struct MfEncoder::Impl {
         if (mfStarted) MFShutdown();
     }
 
-    bool FindActivate() {
-        MFT_REGISTER_TYPE_INFO outInfo{MFMediaType_Video, MFVideoFormat_H264};
-        IMFActivate** activates = nullptr;
-        UINT32 count = 0;
+    bool ListEncodersOnAdapter(const LUID& adapter, IMFActivate**& activates, UINT32& count) {
+        const MFT_REGISTER_TYPE_INFO outInfo{MFMediaType_Video, MFVideoFormat_H264};
+        ComPtr<IMFAttributes> scope;
+        if (FAILED(MFCreateAttributes(&scope, 1))) return false;
+        if (FAILED(scope->SetBlob(MFT_ENUM_ADAPTER_LUID,
+                reinterpret_cast<const UINT8*>(&adapter), sizeof(adapter))))
+            return false;
+        const HRESULT hr = MFTEnum2(MFT_CATEGORY_VIDEO_ENCODER,
+            MFT_ENUM_FLAG_HARDWARE | MFT_ENUM_FLAG_SORTANDFILTER, nullptr, &outInfo,
+            scope.Get(), &activates, &count);
+        if (SUCCEEDED(hr) && count > 0) return true;
+        if (SUCCEEDED(hr)) CoTaskMemFree(activates);
+        activates = nullptr;
+        count = 0;
+        return false;
+    }
+
+    bool ListEncodersOnAnyAdapter(IMFActivate**& activates, UINT32& count) {
+        const MFT_REGISTER_TYPE_INFO outInfo{MFMediaType_Video, MFVideoFormat_H264};
         MF_CHECK(MFTEnumEx(MFT_CATEGORY_VIDEO_ENCODER,
                      MFT_ENUM_FLAG_HARDWARE | MFT_ENUM_FLAG_SORTANDFILTER,
                      nullptr, &outInfo, &activates, &count),
             "MFTEnumEx");
-        if (count == 0) {
-            LOGE("[MfEncoder] No encoder MFT found.");
-            return false;
+        if (count > 0) return true;
+        CoTaskMemFree(activates);
+        LOGE("[MfEncoder] No encoder MFT found.");
+        return false;
+    }
+
+    bool FindActivate() {
+        ComPtr<IDXGIDevice> dxgiDevice;
+        ComPtr<IDXGIAdapter> adapter;
+        DXGI_ADAPTER_DESC adapterDesc{};
+        MF_CHECK(device.As(&dxgiDevice), "IDXGIDevice");
+        MF_CHECK(dxgiDevice->GetAdapter(&adapter), "GetAdapter");
+        MF_CHECK(adapter->GetDesc(&adapterDesc), "GetDesc");
+
+        IMFActivate** activates = nullptr;
+        UINT32 count = 0;
+        if (!ListEncodersOnAdapter(adapterDesc.AdapterLuid, activates, count)) {
+            LOGW(
+                "[MfEncoder] No encoder MFT is registered for %ls; trying every MFT. One built "
+                "for another GPU refuses this device at SET_D3D_MANAGER or SetOutputType.",
+                adapterDesc.Description);
+            if (!ListEncodersOnAnyAdapter(activates, count)) return false;
         }
         for (UINT32 i = 0; i < count && !activate; ++i) {
             wchar_t name[256] = L"?";
@@ -97,12 +132,14 @@ struct MfEncoder::Impl {
             ComPtr<IMFAttributes> candidateAttrs;
             if (FAILED(activates[i]->ActivateObject(IID_PPV_ARGS(&candidate))) ||
                 FAILED(candidate->GetAttributes(&candidateAttrs))) {
-                std::wprintf(L"[MfEncoder] Found MFT: %ls (activate failed)\n", name);
+                LOGW("[MfEncoder] Found MFT: %ls (device on %ls, activate failed)", name,
+                    adapterDesc.Description);
                 continue;
             }
             UINT32 aware = 0;
             candidateAttrs->GetUINT32(MF_SA_D3D11_AWARE, &aware);
-            std::wprintf(L"[MfEncoder] Found MFT: %ls (D3D11-aware=%u)\n", name, aware);
+            LOGI("[MfEncoder] Found MFT: %ls (device on %ls, D3D11-aware=%u)", name,
+                adapterDesc.Description, aware);
             if (!aware) {
                 activates[i]->ShutdownObject();
                 continue;

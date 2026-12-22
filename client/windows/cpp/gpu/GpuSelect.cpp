@@ -4,6 +4,7 @@
 
 #include <dxgi1_2.h>
 #include <cstdio>
+#include <utility>
 
 #include "deskhubp/diag/Log.h"
 
@@ -46,7 +47,12 @@ static bool TryCreateOnAdapter(IDXGIAdapter1* adapter, D3D_DRIVER_TYPE driverTyp
     return SUCCEEDED(hr);
 }
 
-bool CreateBestDevice(const std::vector<GpuVendor>& preference, GpuChoice& out) {
+bool SameAdapter(const LUID& left, const LUID& right) {
+    return left.LowPart == right.LowPart && left.HighPart == right.HighPart;
+}
+
+bool CreateAcceptedDevice(const std::vector<GpuVendor>& preference, const GpuAcceptance& accepts,
+    GpuChoice& out) {
     ComPtr<IDXGIFactory1> factory;
     if (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&factory)))) {
         LOGE("CreateDXGIFactory1 failed.");
@@ -61,14 +67,22 @@ bool CreateBestDevice(const std::vector<GpuVendor>& preference, GpuChoice& out) 
             if (desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) continue;
             if (VendorFromId(desc.VendorId) != want) continue;
 
-            if (TryCreateOnAdapter(adapter.Get(), D3D_DRIVER_TYPE_UNKNOWN, out)) {
-                out.description = desc.Description;
-                out.vendor = want;
-                out.hardware = true;
-                return true;
-            }
+            GpuChoice candidate;
+            if (!TryCreateOnAdapter(adapter.Get(), D3D_DRIVER_TYPE_UNKNOWN, candidate)) continue;
+            candidate.description = desc.Description;
+            candidate.adapterLuid = desc.AdapterLuid;
+            candidate.vendor = want;
+            candidate.hardware = true;
+            if (!accepts(candidate)) continue;
+            out = std::move(candidate);
+            return true;
         }
     }
+    return false;
+}
+
+bool CreateBestDevice(const std::vector<GpuVendor>& preference, GpuChoice& out) {
+    if (CreateAcceptedDevice(preference, [](const GpuChoice&) { return true; }, out)) return true;
 
     LOGW("No preferred hardware GPU found; falling back to WARP (software).");
     if (TryCreateOnAdapter(nullptr, D3D_DRIVER_TYPE_WARP, out)) {
