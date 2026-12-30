@@ -355,8 +355,10 @@ changes.
    the GitHub Release, ships iOS to TestFlight, macOS through notarization, and submits
    Android to the Play production track for review, with
    `client/android/fastlane/metadata/android/en-US/changelogs/default.txt` as its
-   "What's new" text — update that file for every release. A manual run of the workflow
-   can send Android to the `alpha` or `internal` track instead.
+   "What's new" text. It also pushes the App Store listing, with
+   `client/ios/fastlane/metadata/en-US/release_notes.txt` as the iOS "What's New" text.
+   Update both files for every release, before tagging. A manual run of the workflow can
+   send Android to the `alpha` or `internal` track instead.
 
 **Release notes are written by hand**, one file per tag: `packaging/release-notes/vX.Y.Z.md`,
 the file name matching the tag exactly. That file is the GitHub Release body, followed by a
