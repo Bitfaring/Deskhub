@@ -7,7 +7,7 @@ Deskhub，请参阅 [`BUILD.zh.md`](BUILD.zh.md)。
 
 桌面安装包可从
 [Releases 页面](https://github.com/Bitfaring/Deskhub/releases) 下载。Android 版已
-上架 Google Play，iOS beta 则通过 TestFlight 获取。
+上架 Google Play，iOS 版已上架 App Store。
 
 本文件是 [`INSTALL.md`](INSTALL.md) 的译本；若两者有出入，以英文版为准。
 
@@ -20,7 +20,7 @@ Deskhub，请参阅 [`BUILD.zh.md`](BUILD.zh.md)。
 | 🐧 openSUSE Tumbleweed | `deskhub-v*-x86_64.rpm` | `sudo zypper install ./deskhub-v*-x86_64.rpm` |
 | 🐧 其他 Linux 发行版 | — | 从源码构建：[BUILD.zh.md](BUILD.zh.md) |
 | 🤖 Android | — | 从 [Google Play](https://play.google.com/store/apps/details?id=com.manhpham.deskhub) 安装 |
-| 📱 iOS | —— | [TestFlight](https://testflight.apple.com/join/7qY7wgpd) |
+| 📱 iOS | —— | [App Store](https://apps.apple.com/app/id6794253692) |
 
 每个桌面软件包还会安装 `deskhub-cli`，用于 terminal 命令或脚本。在 Windows 和 Linux 上，
 CLI 也能打开远程屏幕窗口（在 Linux 上是 X11 窗口，因此 Wayland 桌面需要 XWayland）。见
@@ -272,11 +272,13 @@ Deskhub 需要 **Android 8.0** 或更高版本。作为 host 时仅支持 view-o
 
 ## 📱 iOS
 
-Deskhub 需要 iOS 或 iPadOS 17 或更高版本。ipa 无法 sideload，因此 beta 通过 TestFlight
-分发：
+Deskhub 需要 iOS 或 iPadOS 17 或更高版本。
 
-1. 安装 [TestFlight](https://apps.apple.com/app/testflight/id899247664)。
-2. 加入 beta：**[testflight.apple.com/join/7qY7wgpd](https://testflight.apple.com/join/7qY7wgpd)**
+从
+**[apps.apple.com/app/id6794253692](https://apps.apple.com/app/id6794253692)** 安装。
+每个 release 先进入 TestFlight，提交并通过审核后才会上架 App Store，因此商店版本可能比
+Releases 页面稍晚一些。想更早用上新 build，可以
+[在 TestFlight 上加入 beta](https://testflight.apple.com/join/7qY7wgpd)。
 
 与 Android 相同，iPhone 和 iPad 仅支持 view-only 的 host：没有任何移动 OS 允许 app 向其
 自身所在的设备 inject input。

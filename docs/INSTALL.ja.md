@@ -7,7 +7,7 @@ checkout する必要はない。自分でコンパイルする場合は [`BUILD
 
 デスクトップのインストーラーは
 [Releases ページ](https://github.com/Bitfaring/Deskhub/releases) から入手できる。
-Android 版は Google Play で、iOS の beta は TestFlight で配布している。
+Android 版は Google Play で、iOS 版は App Store で配布している。
 
 本書は [`INSTALL.md`](INSTALL.md) の翻訳。食い違いがある場合は英語版が正文。
 
@@ -20,7 +20,7 @@ Android 版は Google Play で、iOS の beta は TestFlight で配布してい�
 | 🐧 openSUSE Tumbleweed | `deskhub-v*-x86_64.rpm` | `sudo zypper install ./deskhub-v*-x86_64.rpm` |
 | 🐧 その他の Linux ディストリビューション | — | ソースから build する: [BUILD.ja.md](BUILD.ja.md) |
 | 🤖 Android | — | [Google Play](https://play.google.com/store/apps/details?id=com.manhpham.deskhub) から |
-| 📱 iOS | — | [TestFlight](https://testflight.apple.com/join/7qY7wgpd) |
+| 📱 iOS | — | [App Store](https://apps.apple.com/app/id6794253692) |
 
 どのデスクトップパッケージも、terminal からの操作やスクリプト向けに `deskhub-cli` も
 インストールする。Windows と Linux では、CLI からリモート画面のウィンドウも開ける（Linux
@@ -304,11 +304,12 @@ apk をアンインストールすること。その key も削除されるた�
 
 ## 📱 iOS
 
-Deskhub には iOS または iPadOS 17 以降が必要である。ipa は sideload できないため、beta
-は TestFlight で配布している。
+Deskhub には iOS または iPadOS 17 以降が必要である。
 
-1. [TestFlight](https://apps.apple.com/app/testflight/id899247664) をインストールする。
-2. beta に参加する: **[testflight.apple.com/join/7qY7wgpd](https://testflight.apple.com/join/7qY7wgpd)**
+**[apps.apple.com/app/id6794253692](https://apps.apple.com/app/id6794253692)**
+からインストールする。各 release はまず TestFlight に入り、提出して審査を通過した後に
+App Store に届くため、ストア版は Releases ページより少し遅れることがある。新しい build を
+早く試すには [TestFlight で beta に参加する](https://testflight.apple.com/join/7qY7wgpd)。
 
 Android と同様に、iPhone と iPad の host は view-only に限られる。app が自身の動作して
 いる端末へ input を inject できるモバイル OS は存在しない。

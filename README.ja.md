@@ -74,7 +74,7 @@ sudo apt install deskhub       # デスクトップ app + deskhub-cli
 - **Fedora / openSUSE** —— `deskhub-v*-x86_64.rpm` を `dnf` または `zypper` でインストール
 - **その他の Linux ディストリビューション** —— ソースから build する。[BUILD.ja.md](docs/BUILD.ja.md) を参照
 - **Android** —— [Google Play](https://play.google.com/store/apps/details?id=com.manhpham.deskhub)
-- **iOS** —— [TestFlight](https://testflight.apple.com/join/7qY7wgpd)
+- **iOS** —— [App Store](https://apps.apple.com/app/id6794253692)
 
 プラットフォームごとの詳細と必要な権限：[INSTALL.ja.md](docs/INSTALL.ja.md)。
 
@@ -163,7 +163,7 @@ threat model は [`SECURITY.ja.md`](SECURITY.ja.md) を参照。
 | **Windows** | ✅ | ✅ | reference 実装 —— LAN および Tailscale（Internet/NAT）で日常的に使用 |
 | **macOS** | ✅ | ✅ | 両方の役割が動作（ScreenCaptureKit + VideoToolbox + CGEvent） |
 | **Android** | ✅ | ✅ | Client: video と input（trackpad、keyboard）。Host: view-only の画面共有（MediaProjection + MediaCodec）、Android 10+ —— Google Play で公開中 |
-| **iOS** | ✅ | ✅ | Client: video と input（trackpad、keyboard）。Host: Broadcast Upload Extension による view-only の画面共有（ReplayKit + VideoToolbox）—— TestFlight でテスト中 |
+| **iOS** | ✅ | ✅ | Client: video と input（trackpad、keyboard）。Host: Broadcast Upload Extension による view-only の画面共有（ReplayKit + VideoToolbox）—— App Store で公開中 |
 | **Linux** | ✅ | ✅ | 両方の役割が動作（PipeWire + VA-API/NVENC + uinput + GTK3）—— Ubuntu、Debian、Mint、Fedora、openSUSE、Arch に deb / rpm / portable binary で提供。2 台間の LAN で検証済み |
 
 <a id="features"></a>
