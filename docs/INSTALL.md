@@ -1,5 +1,3 @@
-**English** · [中文](INSTALL.zh.md) · [日本語](INSTALL.ja.md)
-
 # Deskhub — Install
 
 Choose your platform below to install a prebuilt release. You do not need to check out
@@ -7,7 +5,7 @@ the source code. If you want to build Deskhub yourself, see [`BUILD.md`](BUILD.m
 
 Desktop installers are on the
 [Releases page](https://github.com/Bitfaring/Deskhub/releases). The Android app is on
-Google Play, and the iOS beta on TestFlight.
+Google Play, and the iOS app on the App Store.
 
 | Platform | File | How to install |
 | --- | --- | --- |
@@ -18,7 +16,7 @@ Google Play, and the iOS beta on TestFlight.
 | 🐧 openSUSE Tumbleweed | `deskhub-v*-x86_64.rpm` | `sudo zypper install ./deskhub-v*-x86_64.rpm` |
 | 🐧 Other Linux distributions | — | Build from source: [BUILD.md](BUILD.md) |
 | 🤖 Android | — | [Google Play](https://play.google.com/store/apps/details?id=com.manhpham.deskhub) |
-| 📱 iOS | — | [TestFlight](https://testflight.apple.com/join/7qY7wgpd) |
+| 📱 iOS | — | [App Store](https://apps.apple.com/app/id6794253692) |
 
 Every desktop package also installs `deskhub-cli` for terminal commands and scripts. On
 Windows and Linux it can open a window to display a remote screen (on Linux an X11
@@ -300,11 +298,13 @@ first — that removes its key, so hosts have to let the device in again.
 
 ## 📱 iOS
 
-Deskhub needs iOS or iPadOS 17 or later. An ipa cannot be sideloaded, so the beta runs
-through TestFlight:
+Deskhub needs iOS or iPadOS 17 or later.
 
-1. Install [TestFlight](https://apps.apple.com/app/testflight/id899247664).
-2. Join the beta: **[testflight.apple.com/join/7qY7wgpd](https://testflight.apple.com/join/7qY7wgpd)**
+Install from
+**[apps.apple.com/app/id6794253692](https://apps.apple.com/app/id6794253692)**.
+Each release reaches TestFlight first and the App Store once it is submitted and passes
+review, so the store can be a little behind the Releases page. To get builds earlier,
+[join the beta on TestFlight](https://testflight.apple.com/join/7qY7wgpd).
 
 Like Android, an iPhone or iPad hosts view-only — no mobile OS lets an app inject input
 into the device it runs on.

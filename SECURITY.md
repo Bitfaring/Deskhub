@@ -1,8 +1,6 @@
-**English** · [中文](SECURITY.zh.md) · [日本語](SECURITY.ja.md)
-
 # Deskhub Security Policy
 
-_Last updated: October 17, 2026_
+_Last updated: December 31, 2026_
 
 ## ⚠️ Read this first
 
@@ -511,5 +509,5 @@ is supported. Fixes ship in a new release; there are no backports to older versi
 ## Scope
 
 This policy covers the Deskhub source in this repository and the binaries published on
-the Releases page, TestFlight and Google Play. It does not cover Tailscale, your
-operating system, your router, or any other software you run alongside it.
+the Releases page, the App Store, TestFlight and Google Play. It does not cover
+Tailscale, your operating system, your router, or any other software you run alongside it.

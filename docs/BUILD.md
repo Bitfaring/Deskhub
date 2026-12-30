@@ -1,5 +1,3 @@
-**English** · [中文](BUILD.zh.md) · [日本語](BUILD.ja.md)
-
 # Deskhub — Building and developing
 
 This guide covers building Deskhub, running its tests and preparing a release. If you
@@ -304,8 +302,7 @@ House rules, in short — the full version is in `CLAUDE.md`:
 - **No comments anywhere.** Descriptive names, small functions, early returns and named
   constants instead. Knowledge that must survive goes into the error message of the path
   that fails without it, or into `ARCHITECTURE.md`.
-- All identifiers and log messages in English; every prose document ships in three
-  languages — English, Chinese, Japanese — English authoritative.
+- All identifiers, log messages and prose documents in English.
 
 ## 7. Packaging
 
@@ -352,7 +349,7 @@ changes.
 
 1. Bump [`VERSION`](../VERSION) — `scripts/check-version.sh` fails the deploy if the tag
    and the file disagree.
-2. Update the documents the change touches, in all three languages, in the same commit.
+2. Update the documents the change touches, in the same commit.
 3. Write the release notes (below) and commit them.
 4. Tag `vX.Y.Z` and push it. `.github/workflows/deploy.yml` builds every platform, creates
    the GitHub Release, ships iOS to TestFlight, macOS through notarization, and submits

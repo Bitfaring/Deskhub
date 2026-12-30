@@ -46,8 +46,8 @@ which also belongs in the release notes.
 
 ## Before committing
 
-- **Keep translations in sync.** Update the English, Chinese and Japanese versions of
-  published documents in the same commit. English is authoritative.
+- **Keep documents in sync.** Update the published documents a change touches in the same
+  commit. They are English only.
 - **`VERSION` must match the tag** that will be pushed — `scripts/check-version.sh`
   fails the deploy otherwise — and the tag needs its `packaging/release-notes/` file, or
   `scripts/check-release-notes.sh` fails it.

@@ -1,5 +1,3 @@
-**English** · [中文](README.zh.md) · [日本語](README.ja.md)
-
 <div align="center">
 
 # 🖥️ Deskhub
@@ -74,7 +72,7 @@ Everything else is on [Releases](https://github.com/Bitfaring/Deskhub/releases):
 - **Fedora / openSUSE** — `deskhub-v*-x86_64.rpm`, installed with `dnf` or `zypper`
 - **Other Linux distributions** — build from source, see [BUILD.md](docs/BUILD.md)
 - **Android** — [Google Play](https://play.google.com/store/apps/details?id=com.manhpham.deskhub)
-- **iOS** — [TestFlight](https://testflight.apple.com/join/7qY7wgpd)
+- **iOS** — [App Store](https://apps.apple.com/app/id6794253692)
 
 Details and permissions per platform: [INSTALL.md](docs/INSTALL.md).
 
@@ -162,7 +160,7 @@ no discovery, no switch that lets strangers in. Use a network you trust or a VPN
 | **Windows** | ✅ | ✅ | Reference implementation — daily use over LAN + Tailscale (Internet/NAT) |
 | **macOS** | ✅ | ✅ | Both roles working (ScreenCaptureKit + VideoToolbox + CGEvent) |
 | **Android** | ✅ | ✅ | Client: video + input (trackpad, keyboard). Host: view-only screen share (MediaProjection + MediaCodec), Android 10+ — on Google Play |
-| **iOS** | ✅ | ✅ | Client: video + input (trackpad, keyboard). Host: view-only screen share via a Broadcast Upload Extension (ReplayKit + VideoToolbox) — testing via TestFlight |
+| **iOS** | ✅ | ✅ | Client: video + input (trackpad, keyboard). Host: view-only screen share via a Broadcast Upload Extension (ReplayKit + VideoToolbox) — on the App Store |
 | **Linux** | ✅ | ✅ | Both roles working (PipeWire + VA-API/NVENC + uinput + GTK3) — Ubuntu, Debian, Mint, Fedora, openSUSE, Arch via deb / rpm / portable binary; verified between two machines over LAN |
 
 <a id="features"></a>
@@ -182,18 +180,15 @@ no discovery, no switch that lets strangers in. Use a network you trust or a VPN
 
 ## 📚 Docs
 
-Every document is published in English with translations beside it — Chinese as `*.zh.md`, Japanese as `*.ja.md`. The English text is the
-authoritative one.
-
 | Document | Covers |
 | --- | --- |
-| [Install](docs/INSTALL.md) ([zh](docs/INSTALL.zh.md) · [ja](docs/INSTALL.ja.md)) | Getting Deskhub onto each of the five platforms |
-| [Build](docs/BUILD.md) ([zh](docs/BUILD.zh.md) · [ja](docs/BUILD.ja.md)) | Compiling from source, tests, packaging, releasing |
-| [Specification](docs/SPECIFICATION.md) ([zh](docs/SPECIFICATION.zh.md) · [ja](docs/SPECIFICATION.ja.md)) | What Deskhub does, with no implementation detail |
-| [Architecture](docs/ARCHITECTURE.md) ([zh](docs/ARCHITECTURE.zh.md) · [ja](docs/ARCHITECTURE.ja.md)) | Layers, threads, wire protocol, decisions |
-| [`SECURITY.md`](SECURITY.md) ([zh](SECURITY.zh.md) · [ja](SECURITY.ja.md)) | Threat model and how to report a vulnerability |
-| [Privacy policy](https://bitfaring.com/products/deskhub/privacy/) ([zh](https://bitfaring.com/products/deskhub/privacy/zh/) · [ja](https://bitfaring.com/products/deskhub/privacy/ja/)) | Privacy policy |
-| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) ([zh](THIRD_PARTY_NOTICES.zh.md) · [ja](THIRD_PARTY_NOTICES.ja.md)) | Third-party components and licences |
+| [Install](docs/INSTALL.md) | Getting Deskhub onto each of the five platforms |
+| [Build](docs/BUILD.md) | Compiling from source, tests, packaging, releasing |
+| [Specification](docs/SPECIFICATION.md) | What Deskhub does, with no implementation detail |
+| [Architecture](docs/ARCHITECTURE.md) | Layers, threads, wire protocol, decisions |
+| [`SECURITY.md`](SECURITY.md) | Threat model and how to report a vulnerability |
+| [Privacy policy](https://bitfaring.com/products/deskhub/privacy/) | Privacy policy |
+| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Third-party components and licences |
 
 Bugs and feedback: [issues](https://github.com/Bitfaring/Deskhub/issues) — include your
 device model.
