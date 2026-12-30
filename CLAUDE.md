@@ -173,11 +173,11 @@ Rules for these files:
 
 - Link integrity is not enforced by CI — check relative links resolve before you finish.
 - The privacy policy is a published legal document maintained in the Bitfaring admin
-  (admin.bitfaring.com → Products → Deskhub → Privacy, one version per language) and
-  published at https://bitfaring.com/products/deskhub/privacy/ (`/zh/`, `/ja/`).
+  (admin.bitfaring.com → Products → Deskhub → Privacy, English only) and
+  published at https://bitfaring.com/products/deskhub/privacy/.
   There is no copy in this repo. Any behaviour change that touches what is
   stored or transmitted needs the policy updated there — a new version number, a new
-  effective date and a changelog row, in every published language — then "Publish website".
+  effective date and a changelog row — then "Publish website".
 - `CLAUDE.md`, the mobile store listings, and the working plan `docs/UNATTENDED_PLAN.md`
   (deleted once the work it describes ships) are outside this scheme.
 
