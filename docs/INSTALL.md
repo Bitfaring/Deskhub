@@ -1,5 +1,3 @@
-**English** · [中文](INSTALL.zh.md) · [日本語](INSTALL.ja.md)
-
 # Deskhub — Install
 
 Choose your platform below to install a prebuilt release. You do not need to check out

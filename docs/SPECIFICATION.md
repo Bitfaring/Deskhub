@@ -1,5 +1,3 @@
-**English** · [中文](SPECIFICATION.zh.md) · [日本語](SPECIFICATION.ja.md)
-
 # Deskhub — Functional Specification
 
 This specification describes what people can do with Deskhub and how the app responds.

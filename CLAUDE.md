@@ -14,7 +14,7 @@ Make the content self-explanatory instead: descriptive names, small functions, e
 returns, named constants instead of magic numbers. If a block seems to need a comment,
 extract it into a well-named function. Knowledge that must not be lost goes into the
 error message of the path that fails without it, or into `docs/ARCHITECTURE.md`
-§"Decisions worth remembering" (mirrored in every translation) — never into a comment.
+§"Decisions worth remembering" — never into a comment.
 
 The single exception is the root `Makefile`: its header block is the one place where
 every target is documented. Keep it in sync when you add or rename a target, and
@@ -152,36 +152,26 @@ A green local `make test` + `make lint` does not cover those.
 - `PascalCase` functions and types, `camelCase` locals, trailing underscore on private
   members (`cur_`, `min_`).
 - Formatting is enforced by pinned tools — never hand-format; run `make format`.
-- All identifiers, log messages, and code comments are in **English**. Documentation is
-  published in three languages — see below.
+- All identifiers, log messages, code comments and documentation are in **English**.
 - New logic in `core/` needs a test in the matching `core/tests/` subdirectory.
 
 ## Documentation
 
-Every prose document is published in three languages: `NAME.md` plus
-`NAME.zh.md` and `NAME.ja.md` beside it. **English is the authoritative version** — write
-the change there first, then mirror it into both translations, in the same commit. A
-translation that lags behind its English original is a bug.
+Every prose document is published in **English only**; do not add translations.
 
-| English | Translations | Covers |
-| --- | --- | --- |
-| `README.md` | `README.{zh,ja}.md` | What it is, why, platforms, what's inside — short, and links out |
-| `docs/INSTALL.md` | `docs/INSTALL.{zh,ja}.md` | Getting a prebuilt Deskhub onto each platform |
-| `docs/BUILD.md` | `docs/BUILD.{zh,ja}.md` | Building from source, tests, packaging, releasing |
-| `docs/SPECIFICATION.md` | `docs/SPECIFICATION.{zh,ja}.md` | Feature spec — behaviour only, no implementation detail |
-| `docs/ARCHITECTURE.md` | `docs/ARCHITECTURE.{zh,ja}.md` | How it is built — layers, threads, wire protocol, design decisions |
-| `SECURITY.md` | `SECURITY.{zh,ja}.md` | Threat model, hardening, vulnerability reports |
-| `THIRD_PARTY_NOTICES.md` | `THIRD_PARTY_NOTICES.{zh,ja}.md` | Third-party components and licences |
+| Document | Covers |
+| --- | --- |
+| `README.md` | What it is, why, platforms, what's inside — short, and links out |
+| `docs/INSTALL.md` | Getting a prebuilt Deskhub onto each platform |
+| `docs/BUILD.md` | Building from source, tests, packaging, releasing |
+| `docs/SPECIFICATION.md` | Feature spec — behaviour only, no implementation detail |
+| `docs/ARCHITECTURE.md` | How it is built — layers, threads, wire protocol, design decisions |
+| `SECURITY.md` | Threat model, hardening, vulnerability reports |
+| `THIRD_PARTY_NOTICES.md` | Third-party components and licences |
 
 Rules for these files:
 
-- Every one starts with a language switcher line naming all three in the same order —
-  English · 中文 · 日本語 — with the file's own language in bold and the
-  other two as links. Each translation states that English governs.
-- Links inside a translation point at the counterpart in the same language wherever one
-  exists.
-- Cross-language link integrity is not enforced by CI — check relative links resolve
-  before you finish.
+- Link integrity is not enforced by CI — check relative links resolve before you finish.
 - The privacy policy is a published legal document maintained in the Bitfaring admin
   (admin.bitfaring.com → Products → Deskhub → Privacy, one version per language) and
   published at https://bitfaring.com/products/deskhub/privacy/ (`/zh/`, `/ja/`).
@@ -197,5 +187,5 @@ handling, what is persisted on disk, and per-platform capability tables go stale
 ## License
 
 MIT (`LICENSE`). The Linux app and the Linux CLI statically link LGPL-2.1 FFmpeg — if you
-change how FFmpeg is built or linked, update `THIRD_PARTY_NOTICES.md` (and its
-translations) accordingly.
+change how FFmpeg is built or linked, update `THIRD_PARTY_NOTICES.md`
+accordingly.

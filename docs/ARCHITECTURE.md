@@ -1,5 +1,3 @@
-**English** · [中文](ARCHITECTURE.zh.md) · [日本語](ARCHITECTURE.ja.md)
-
 # Deskhub — Architecture
 
 This document is for people changing Deskhub's code. It maps the layers, processes,

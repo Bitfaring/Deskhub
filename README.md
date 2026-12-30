@@ -1,5 +1,3 @@
-**English** · [中文](README.zh.md) · [日本語](README.ja.md)
-
 <div align="center">
 
 # 🖥️ Deskhub
@@ -182,18 +180,15 @@ no discovery, no switch that lets strangers in. Use a network you trust or a VPN
 
 ## 📚 Docs
 
-Every document is published in English with translations beside it — Chinese as `*.zh.md`, Japanese as `*.ja.md`. The English text is the
-authoritative one.
-
 | Document | Covers |
 | --- | --- |
-| [Install](docs/INSTALL.md) ([zh](docs/INSTALL.zh.md) · [ja](docs/INSTALL.ja.md)) | Getting Deskhub onto each of the five platforms |
-| [Build](docs/BUILD.md) ([zh](docs/BUILD.zh.md) · [ja](docs/BUILD.ja.md)) | Compiling from source, tests, packaging, releasing |
-| [Specification](docs/SPECIFICATION.md) ([zh](docs/SPECIFICATION.zh.md) · [ja](docs/SPECIFICATION.ja.md)) | What Deskhub does, with no implementation detail |
-| [Architecture](docs/ARCHITECTURE.md) ([zh](docs/ARCHITECTURE.zh.md) · [ja](docs/ARCHITECTURE.ja.md)) | Layers, threads, wire protocol, decisions |
-| [`SECURITY.md`](SECURITY.md) ([zh](SECURITY.zh.md) · [ja](SECURITY.ja.md)) | Threat model and how to report a vulnerability |
-| [Privacy policy](https://bitfaring.com/products/deskhub/privacy/) ([zh](https://bitfaring.com/products/deskhub/privacy/zh/) · [ja](https://bitfaring.com/products/deskhub/privacy/ja/)) | Privacy policy |
-| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) ([zh](THIRD_PARTY_NOTICES.zh.md) · [ja](THIRD_PARTY_NOTICES.ja.md)) | Third-party components and licences |
+| [Install](docs/INSTALL.md) | Getting Deskhub onto each of the five platforms |
+| [Build](docs/BUILD.md) | Compiling from source, tests, packaging, releasing |
+| [Specification](docs/SPECIFICATION.md) | What Deskhub does, with no implementation detail |
+| [Architecture](docs/ARCHITECTURE.md) | Layers, threads, wire protocol, decisions |
+| [`SECURITY.md`](SECURITY.md) | Threat model and how to report a vulnerability |
+| [Privacy policy](https://bitfaring.com/products/deskhub/privacy/) | Privacy policy |
+| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Third-party components and licences |
 
 Bugs and feedback: [issues](https://github.com/Bitfaring/Deskhub/issues) — include your
 device model.

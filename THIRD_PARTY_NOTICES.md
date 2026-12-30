@@ -1,5 +1,3 @@
-**English** · [中文](THIRD_PARTY_NOTICES.zh.md) · [日本語](THIRD_PARTY_NOTICES.ja.md)
-
 # Third-party notices
 
 Deskhub itself is distributed under the MIT License — see [`LICENSE`](LICENSE).
